@@ -238,3 +238,10 @@ function retrySelectedEmails_() {
     write_(state); props_().deleteProperty('RETRY_EMAIL_IDS');
   });
 }
+
+// Visible organizer commands for the Apps Script Run menu.
+// These are callable names, so authenticate BEFORE any privileged operation.
+function runSetup() { owner_(); return setup_(); }
+function sendBackupNow() { owner_(); return sendBackupNow_(); }
+function reviewBlessings() { owner_(); return reviewBlessings_(); }
+function retrySelectedEmails() { owner_(); return retrySelectedEmails_(); }

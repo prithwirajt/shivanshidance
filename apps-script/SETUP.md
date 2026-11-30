@@ -28,7 +28,7 @@ Do not change the encryption key, reset/delete `NONCE_COUNTER` or `KEY_ID`, or r
 
 ## 3. Authorize and initialize
 
-1. In the Google editor, select **setup_** from the function list and click **Run**.
+1. In the Google editor, select **runSetup** from the function list and click **Run**.
 2. Review permissions and authorize with **siamonaprt@gmail.com**. If Google shows an unverified-app notice, verify this is the project you just created before continuing.
 3. Successful setup creates `data/registrations.enc.txt` in the same repository, installs the maintenance trigger, and sends a setup-check email to **siamonaprt@gmail.com**.
 4. Check that email. Do not delete the script's generated properties or trigger.
@@ -51,7 +51,7 @@ Before invitations go out, submit one real organizer test reply. Confirm that (a
 - Every reply is encrypted with **AES-256-GCM**, with a 128-bit authentication tag, before writing the text file in the existing repository. No plaintext guest data goes into commits, commit messages or application logs. SJCL 1.0.8 is vendored only for AES-GCM and encoding helpers; unused ECC and OCB2 are not included. The browser-generated key never enters the site or repository.
 - First save succeeds, then confirmation is sent. Retrying the same form submission does not make a duplicate record or resend a confirmed email. A newly opened form is a new reply; updates/corrections can be requested by replying to the confirmation email.
 - Consumer Gmail Apps Script currently permits about **100 recipients per day**. Five are reserved for organizer mail; confirmations over quota remain pending and are retried by the maintenance trigger. Google may change quotas. Do not promise immediate delivery during a large burst of RSVPs.
-- A send with an ambiguous result is marked `sending` or `uncertain`, not blindly resent. After checking email history/delivery with the guest, add its record ID to Script Property `RETRY_EMAIL_IDS`, then run **retrySelectedEmails_**. Never requeue an email simply because a guest has not checked spam.
+- A send with an ambiguous result is marked `sending` or `uncertain`, not blindly resent. After checking email history/delivery with the guest, add its record ID to Script Property `RETRY_EMAIL_IDS`, then run **retrySelectedEmails**. Never requeue an email simply because a guest has not checked spam.
 - Basic abuse limits: signed expiring form token, hidden honeypot, 50 replies/hour, 200/day, 3/email/day, and a 900 KB encrypted-file cap. These are not a CAPTCHA or a guarantee against determined automated abuse. Monitor the public app; to pause new replies set `READY` to `no`.
 - Guests see an explicit saved receipt, then **Confirmed — return to the home page**. The return button is a user-initiated top-level link, compatible with Google's iframe sandbox.
 
@@ -59,18 +59,18 @@ Before invitations go out, submit one real organizer test reply. Confirm that (a
 
 The maintenance job checks every five minutes. On Friday from **8 PM America/Toronto**, it sends the full readable CSV to **prithwirajt@yahoo.com** once for that date. Toronto daylight saving time is automatic. Google may delay trigger execution, so 8 PM is a target rather than an exact delivery guarantee.
 
-Run **sendBackupNow_** from the editor for an immediate manual backup/test. The CSV includes record IDs, contact information, attendance, counts, blessings, consent, moderation and email status; potentially executable spreadsheet formulas are escaped. It is sent only to the configured Yahoo address. There is no second registration backup repository or database.
+Run **sendBackupNow** from the editor for an immediate manual backup/test. The CSV includes record IDs, contact information, attendance, counts, blessings, consent, moderation and email status; potentially executable spreadsheet formulas are escaped. It is sent only to the configured Yahoo address. There is no second registration backup repository or database.
 
-If the Friday send fails, Google reports a trigger error to the script owner. Inspect `BACKUP_ATTEMPT` versus `BACKUP_SENT`; unequal values indicate an incomplete or uncertain send. Check Yahoo, then use **sendBackupNow_** if needed. Do not clear the attempt marker without checking for duplicate delivery.
+If the Friday send fails, Google reports a trigger error to the script owner. Inspect `BACKUP_ATTEMPT` versus `BACKUP_SENT`; unequal values indicate an incomplete or uncertain send. Check Yahoo, then use **sendBackupNow** if needed. Do not clear the attempt marker without checking for duplicate delivery.
 
 ## Review and approve blessings
 
 New blessings are private or pending. Nothing is published automatically.
 
-1. Run **sendBackupNow_** to receive the current list, or use the Friday CSV.
+1. Run **sendBackupNow** to receive the current list, or use the Friday CSV.
 2. Read each pending blessing. Copy the **id** of only the blessings you approve.
 3. In Script Properties add `APPROVE_IDS` containing those IDs separated by commas.
-4. Run **reviewBlessings_** in the editor while signed in as siamonaprt@gmail.com.
+4. Run **reviewBlessings** in the editor while signed in as siamonaprt@gmail.com.
 5. Only the approved **name and blessing** are written to `rsvp-blessings.json`. Contact details, attendance, IDs and private notes are never included. The website combines these with any already-approved legacy blessings.
 6. To hide a new blessing, put its ID in `HIDE_IDS` and run the same function. Consent must be checked to approve; private notes cannot be approved.
 
@@ -87,3 +87,16 @@ Sources:
 - https://developers.google.com/apps-script/guides/services/quotas
 - https://developers.google.com/apps-script/guides/triggers/installable
 - https://developers.google.com/apps-script/guides/html/communication
+
+## If the Run dropdown only shows doGet and submitRsvp
+
+Earlier versions hid organizer commands because their names ended in an underscore. Add this wrapper at the very bottom of Code.gs, outside all existing functions, save, and choose runSetup:
+
+```javascript
+function runSetup() {
+  owner_();
+  return setup_();
+}
+```
+
+The latest Install.gs already includes visible, organizer-authenticated wrappers for setup, manual backup, blessing review and selected email retries. Do not remove the owner checks or rename private helpers.
