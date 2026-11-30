@@ -31,7 +31,7 @@ Use visitor-facing “Coming soon” cards for future media. Do not show develop
 
 ## Native RSVP — connected
 
-Evite is disconnected. `/rsvp.html` is the only RSVP destination. It embeds the organizer-authorized Google Apps Script form configured in `SITE_CONFIG.rsvpAppsScriptUrl`, with a direct form link as a fallback. Anonymous access to the deployed form was verified on November 30, 2026.
+Evite is disconnected. `/rsvp.html` is the only RSVP destination. It provides a prominent link to the organizer-authorized Google Apps Script form configured in `SITE_CONFIG.rsvpAppsScriptUrl`. The form opens as a top-level page because the embedded Google panel failed in the organizer’s browser. The static link also works if the site’s configuration script cannot load. Anonymous access to the deployed form was verified on November 30, 2026. If Google shows a file-access error, try a private browser window without signing in; Google documents that Apps Script does not support multiple simultaneous Google-account sessions. This workaround still needs verification in the affected organizer browser.
 
 Follow [apps-script/SETUP.md](apps-script/SETUP.md). Paste [apps-script/Install.gs](apps-script/Install.gs) into a new Google project owned by siamonaprt@gmail.com. Registrations are encrypted in `data/registrations.enc.txt` in this repository (created by setup). The encryption key and repo-scoped GitHub token exist only in private Script Properties. Do not commit either secret or plaintext guest records.
 
