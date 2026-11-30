@@ -126,18 +126,10 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 function rsvpDestination(value) {
-  if (typeof value !== 'string' || !value.trim()) return null;
-  try {
-    const url = new URL(value);
-    if (url.protocol !== 'https:' || url.username || url.password || url.port) return null;
-    const host = url.hostname.toLowerCase();
-    if (host === 'evite.me' && /^\/[A-Za-z0-9]+\/?$/.test(url.pathname)) return url.href;
-    if (['evite.com', 'www.evite.com'].includes(host) && /^\/event\/[A-Za-z0-9]+\/?$/.test(url.pathname)) return url.href;
-    return null;
-  } catch (_) { return null; }
+  return value === '/rsvp.html' ? value : null;
 }
 
-/* Opening an invitation is not a completed RSVP. */
+/* Only the built-in RSVP page is used. Opening it is not a saved reply. */
 const registrationUrl = rsvpDestination(typeof SITE_CONFIG === 'undefined' ? '' : SITE_CONFIG.rsvpUrl);
 if (registrationUrl) {
   document.getElementById('rsvpLink').href = registrationUrl;

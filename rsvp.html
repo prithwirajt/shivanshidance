@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>RSVP · Sia’s Arangetram</title><link rel="icon" href="/icons/favicon.svg"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/rsvp.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>RSVP · Sia’s Arangetram</title><link rel="icon" href="/icons/dance.svg"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/rsvp.css"></head>
 <body><a class="skip-link" href="#main">Skip to content</a>
 <header class="rsvp-header"><a href="/">Sia’s Arangetram</a></header>
 <main id="main" class="rsvp-page"><span class="eyebrow">Join the celebration</span><h1>RSVP for Sia’s Arangetram</h1>
 <p>Please send one reply for your family or group. Include yourself in the guest count.</p>
-<p class="rsvp-notice" role="status">This new RSVP form is being prepared and is not accepting replies yet. <a href="/#rsvp">View the current RSVP options.</a></p>
-<form id="nativeRsvp">
+<p id="setupNotice" class="rsvp-notice" role="status">Our new RSVP form is being prepared. Replies and blessings will open here soon.</p><p id="formHelp" hidden>If the form does not load, <a id="directForm" target="_blank" rel="noopener">open the RSVP form in a new tab</a>.</p><iframe id="rsvpFrame" title="RSVP and blessing form for Sia’s Arangetram" hidden style="width:100%;height:1800px;border:0" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<form id="nativeRsvp" aria-label="Preview of the upcoming RSVP form"><fieldset disabled><legend>Form preview — not yet accepting replies</legend>
 <label for="guestName">Your full name <span>(required)</span></label><input id="guestName" name="name" autocomplete="name" maxlength="100" required>
 <label for="guestEmail">Email address <span>(required)</span></label><input id="guestEmail" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="emailHelp"><p id="emailHelp" class="field-help">We’ll use this address for your confirmation and event updates.</p>
 <label for="guestPhone">Phone number <span>(required)</span></label><input id="guestPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" required>
@@ -16,4 +16,4 @@
 <p class="field-help">Your email address, phone number and attendance details will not appear on the public website.</p>
 <button class="btn btn-primary" type="submit" disabled>RSVP opens here soon</button>
 <p id="rsvpStatus" role="status"></p>
-</form><p><a href="/">Return to the home page</a></p></main><script src="/rsvp.js" defer></script></body></html>
+</fieldset></form><p><a href="/">Return to the home page</a></p></main><script src="/site-config.js?v=native-rsvp-20261130"></script><script src="/rsvp.js?v=native-rsvp-20261130" defer></script></body></html>
