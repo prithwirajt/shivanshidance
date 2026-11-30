@@ -194,11 +194,20 @@ function setup_() {
       if (!p.getProperty('NONCE_COUNTER') || !p.getProperty('KEY_ID')) throw new Error('Existing data needs the original script properties. Do not reset counters or reuse this key in another project.');
       read_();
     } else {
-      if (p.getProperty('KEY_ID')) throw new Error('Existing encryption configuration but missing data. Restore data; do not reset.');
-      p.setProperties({KEY_ID: fingerprint, NONCE_COUNTER: '0'});
+      if (p.getProperty('STORAGE_INITIALIZED') === 'yes' || p.getProperty('READY') === 'yes') throw new Error('Previously initialized storage is missing. Restore data; do not reset.');
+      if (p.getProperty('KEY_ID')) {
+        // A failed first GitHub write may already have reserved a nonce.
+        // Retry with the SAME key and the NEXT counter, never resetting it.
+        const counter = Number(p.getProperty('NONCE_COUNTER'));
+        if (!p.getProperty('NONCE_COUNTER') || !Number.isSafeInteger(counter) || counter < 1) throw new Error('Incomplete encryption state. Preserve the key and counter; contact the maintainer.');
+      } else {
+        if (p.getProperty('NONCE_COUNTER')) throw new Error('Unexpected encryption state. Do not reset the counter.');
+        p.setProperties({KEY_ID: fingerprint, NONCE_COUNTER: '0'});
+      }
       const content = seal_([]);
       github_(RSVP.file, 'put', {message: 'Initialize encrypted RSVP storage', branch: RSVP.branch, content: Utilities.base64Encode(content)});
     }
+    p.setProperty('STORAGE_INITIALIZED', 'yes');
     p.setProperty('READY', 'yes');
     ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'maintenance_').forEach(t => ScriptApp.deleteTrigger(t));
     ScriptApp.newTrigger('maintenance_').timeBased().everyMinutes(5).create();

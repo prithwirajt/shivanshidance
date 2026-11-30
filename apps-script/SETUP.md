@@ -100,3 +100,15 @@ function runSetup() {
 ```
 
 The latest Install.gs already includes visible, organizer-authenticated wrappers for setup, manual backup, blessing review and selected email retries. Do not remove the owner checks or rename private helpers.
+
+## GitHub storage failed (403) during setup
+
+Check the fine-grained token under https://github.com/settings/personal-access-tokens:
+- Resource owner: prithwirajt.
+- Repository access: Only select repositories → shivanshidance (the public-repositories-only option does not grant write access).
+- Repository permissions: Contents → Read and write.
+- Token is unexpired and belongs to an account that can write this repository.
+
+Save the token permissions. If creating a replacement token, replace only GITHUB_TOKEN in the Google project's Script Properties. Never send the token in chat.
+
+Replace the Google editor's Code.gs with the latest entire Install.gs, save, then run runSetup again. This version safely retries an initial rejected write while keeping the original key and advancing the reserved nonce counter. Do NOT delete or reset ENCRYPTION_KEY, KEY_ID or NONCE_COUNTER; replacing source code leaves Script Properties intact.
