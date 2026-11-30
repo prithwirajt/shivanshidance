@@ -29,13 +29,15 @@ Use visitor-facing “Coming soon” cards for future media. Do not show develop
 - Photos use natural proportions so faces, hands and feet are not cropped.
 - New rehearsal/event photos and the recording are pending; no invented media.
 
-## RSVP — Evite
+## Native RSVP — organizer activation pending
 
-`site-config.js` points `rsvpUrl` to https://evite.me/s9N9E7t89p for the verified Sia Arangetram invitation. Evite stores attendance and adult/child counts privately. Yes and No are enabled; Maybe is disabled. A link click is never presented as a completed RSVP. Guests must submit their reply on Evite and check their total party size, including themselves.
+Evite is disconnected. `/rsvp.html` is the only RSVP destination. It displays a disabled preview until `SITE_CONFIG.rsvpAppsScriptUrl` is configured with the organizer's authorized Google Apps Script /exec URL.
 
-Evite has its own RSVP controls; this integration does not claim a custom conditional dropdown or automatic synchronization of Evite-native comments. The invitation links to the shared website blessings form. Do not create a second attendance database.
+Follow [apps-script/SETUP.md](apps-script/SETUP.md). Paste [apps-script/Install.gs](apps-script/Install.gs) into a new Google project owned by siamonaprt@gmail.com. Registrations are encrypted in `data/registrations.enc.txt` in this repository (created by setup). The encryption key and repo-scoped GitHub token exist only in private Script Properties. Do not commit either secret or plaintext guest records.
 
-Organizer notification delivery to all requested addresses has not been verified. Do not claim email delivery based on a saved RSVP or stored blessing alone.
+Confirmation emails come from the authorized Gmail account. The maintenance trigger targets Friday 8 PM America/Toronto for a readable CSV backup to prithwirajt@yahoo.com. Pending confirmations wait for quota; uncertain sends require manual review. Activation and actual delivery must be verified before invitations go out.
+
+Blessing entry exists only on the RSVP page. Approval is explicit through the organizer script; only consented, approved names and messages enter `rsvp-blessings.json`. The existing legacy service remains a read-only source for previously approved messages on the homepage.
 
 ## Publishing
 
@@ -49,9 +51,9 @@ Share https://shivanshi.ca/#install. Android supports a browser install prompt w
 
 Guru image updated from the supplied Guru pic.png, converted to WebP without cropping. Browser favicon and header dancer use Twemoji graphics by Twitter and contributors, licensed CC BY 4.0: https://github.com/jdecked/twemoji and https://creativecommons.org/licenses/by/4.0/.
 
-## Blessings wall — shared service
+## Legacy blessings service — previous records only
 
-Both the website form and the Evite “Send a blessing” link use the same service at https://sia-blessings.toastybug.chatgpt.site. `SITE_CONFIG.blessingsApiOrigin` configures the website API origin. GitHub Pages remains the main website host. `blessings.json` is no longer read by the page.
+New submissions use the native RSVP described above. The following documents the older service for reviewing existing records; its homepage entry form has been removed. `SITE_CONFIG.blessingsApiOrigin` configures the website API origin. GitHub Pages remains the main website host. `blessings.json` is no longer read by the page.
 
 Submission: name plus 1–200 words, optional consent to public display. The server enforces limits and stores all notes privately in D1. Unchecked consent creates a private note. Checked consent creates a pending note; it appears on the public wall only after approval. No raw HTML from guests is rendered. Honeypot, expiring challenge, size limits and rate limits reduce spam.
 
