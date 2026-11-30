@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base target="_top"><title>Sia’s Arangetram RSVP</title><style>
+body{margin:0;background:#fffaf2;color:#30251f;font:16px/1.6 system-ui,sans-serif}main{max-width:42rem;margin:auto;padding:1rem}h1{font-family:Georgia,serif;font-size:2rem;color:#684815}label{display:block;margin-top:1rem;font-weight:600}label span,.field-help{font-size:.9rem;font-weight:400}input:not([type=checkbox]),select,textarea{box-sizing:border-box;width:100%;font:inherit;padding:.75rem;border:1px solid #857568;border-radius:.4rem;background:white;color:#30251f}input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #996c26;outline-offset:3px}fieldset{border:1px solid #857568;margin-top:1rem}.guest-counts{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.rsvp-consent{display:flex;gap:.5rem;font-weight:400}.rsvp-consent input{margin-top:.4rem;flex:none}button,.return-home{display:inline-block;border:0;border-radius:.4rem;background:#654717;color:white;font:inherit;padding:.8rem 1.2rem;margin-top:1rem}button:disabled{opacity:.6}[hidden]{display:none!important}.trap{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}a{color:#684815}.skip-link{position:absolute;top:-100px}.skip-link:focus{top:0}#success{padding:1.5rem;background:#f4ead7;border-radius:.4rem}
+</style></head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+
+<main id="main" class="rsvp-page"><span class="eyebrow">Join the celebration</span><h1>RSVP for Sia’s Arangetram</h1>
+<p>Please send one reply for your family or group. Include yourself in the guest count.</p>
+<p>April 24, 2027 · Arrival 4 PM · Lester B. Pearson Memorial Theatre, Brampton</p>
+<form id="nativeRsvp"><input type="hidden" id="challenge" value="<?= challenge ?>"><div class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<label for="guestName">Your full name <span>(required)</span></label><input id="guestName" name="name" autocomplete="name" maxlength="100" required>
+<label for="guestEmail">Email address <span>(required)</span></label><input id="guestEmail" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="emailHelp"><p id="emailHelp" class="field-help">We’ll use this address for your confirmation and event updates.</p>
+<label for="guestPhone">Phone number <span>(required)</span></label><input id="guestPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" required>
+<label for="attendance">Will you join us?</label><select id="attendance" name="attendance" required><option value="">Please choose</option><option value="yes">Yes, I / we will attend</option><option value="no">Sorry, I / we cannot attend</option><option value="blessing">I’m here to leave a blessing only</option></select>
+<fieldset id="party" hidden disabled><legend>Guests attending, including you</legend><div class="guest-counts"><div><label for="adults">Adults</label><input id="adults" name="adults" type="number" min="0" max="100" step="1" value="1" required></div><div><label for="children">Children</label><input id="children" name="children" type="number" min="0" max="100" step="1" value="0" required></div></div><p>Total guests: <output id="total" for="adults children" aria-live="polite">1</output></p></fieldset>
+<label for="blessing">A blessing for Sia <span>(optional)</span></label><textarea id="blessing" name="blessing" rows="5" maxlength="200" placeholder="Share a wish, a memory, or a few words from your heart…" aria-describedby="blessingHelp blessingCounter"></textarea><p id="blessingHelp" class="field-help">Up to 200 characters. Blessings appear on the blessings board only after family approval.</p><output id="blessingCounter" for="blessing" aria-live="polite">0 / 200</output>
+<label class="rsvp-consent"><input type="checkbox" name="publishConsent" id="publishConsent"> You may display my name and blessing after family approval. Leave unchecked to keep the blessing private.</label>
+<p class="field-help">Your email address, phone number and attendance details will not appear on the public website.</p>
+<button id="send" type="submit">Send my reply</button>
+<p id="rsvpStatus" role="status"></p>
+</form><section id="success" hidden tabindex="-1" aria-labelledby="successTitle"><h2 id="successTitle">Your reply is saved</h2><p id="receipt"></p><p id="emailResult"></p><p>Any blessing shared for publication will appear only after family approval.</p><a class="return-home" href="https://shivanshi.ca/" target="_top">Confirmed — return to the home page</a></section></main>
+<script>
+(() => {
+const byId = id => document.getElementById(id), form = byId('nativeRsvp');
+let busy = false, saved = false;
+function party() {
+ const yes = byId('attendance').value === 'yes';
+ byId('party').hidden = !yes; byId('party').disabled = !yes;
+ const a = Number(byId('adults').value), c = Number(byId('children').value);
+ const valid = Number.isInteger(a) && Number.isInteger(c) && a >= 0 && c >= 0 && a+c >= 1 && a+c <= 100;
+ byId('adults').setCustomValidity(yes && !valid ? 'Enter 1–100 total guests including yourself.' : '');
+ byId('total').textContent = yes && valid ? a+c : 0;
+ byId('blessing').required = byId('attendance').value === 'blessing';
+}
+['attendance','adults','children'].forEach(id => byId(id).addEventListener('input',party));
+byId('blessing').addEventListener('input', () => {
+ const n = Array.from(byId('blessing').value).length;
+ byId('blessingCounter').textContent = n + ' / 200';
+ byId('blessing').setCustomValidity(n > 200 ? 'Maximum 200 characters.' : '');
+});
+form.addEventListener('submit', event => {
+ event.preventDefault(); party();
+ if (busy || saved || !form.reportValidity()) return;
+ busy = true; byId('send').disabled = true;
+ byId('rsvpStatus').textContent = 'Saving your reply… Please keep this page open.';
+ const input = {};
+ ['name','email','phone','attendance','adults','children','blessing','website'].forEach(name => input[name] = form.elements[name].value);
+ input.publishConsent = byId('publishConsent').checked; input.challenge = byId('challenge').value;
+ google.script.run.withSuccessHandler(result => {
+   if (!result || !result.saved) { failed(); return; }
+   saved = true; busy = false; form.hidden = true; byId('success').hidden = false;
+   byId('receipt').textContent = 'Reference: ' + result.reference;
+   byId('emailResult').textContent = result.emailStatus === 'sent' ? 'Your confirmation email has been sent. Please check your inbox and spam folder.' :
+     'Your reply is saved. Your confirmation email is pending; please do not submit another reply.';
+   byId('success').focus();
+ }).withFailureHandler(failed).submitRsvp(input);
+ function failed(error) {
+   busy = false; byId('send').disabled = false;
+   byId('rsvpStatus').textContent = (error && error.message ? error.message.replace(/^Error: /,'') : 'We could not confirm the save. Please try again.') + ' Your entries are still here.';
+ }
+});
+party();
+})();
+</script></body></html>
+
