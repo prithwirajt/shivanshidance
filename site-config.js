@@ -1,7 +1,7 @@
 const SITE_CONFIG = Object.freeze({
   rsvpUrl: '/rsvp.html',
-  // Set after the organizer authorizes and deploys apps-script/Install.gs.
-  rsvpAppsScriptUrl: '',
+  // Organizer-authorized RSVP web app.
+  rsvpAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbzeugqrKHe4ZmZbBYWx-xDZ_UcdQL06z4W0ZM4PDoLPTxv_xu-LugLsRyw1hiuKdFtU/exec',
   blessingsApiOrigin: 'https://sia-blessings.nmims-monalisa.chatgpt.site',
   // Public Cloudflare Web Analytics site token, not an API secret. Blank disables analytics.
   analyticsToken: '',

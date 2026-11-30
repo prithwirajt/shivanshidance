@@ -611,6 +611,6 @@ Object.assign(I18N, {
 
 Object.assign(I18N, {
   rsvp_native: {en: 'RSVP & blessings', bn: 'উপস্থিতি ও আশীর্বাদ'},
-  rsvp_native_note: {en: 'Reply on our website and leave an optional blessing for Sia. The new form is being prepared.', bn: 'আমাদের ওয়েবসাইটে উপস্থিতি জানান এবং সিয়ার জন্য আশীর্বাদ লিখুন। নতুন ফর্মটি প্রস্তুত করা হচ্ছে।'},
+  rsvp_native_note: {en: 'Reply on our website and leave an optional blessing for Sia.', bn: 'আমাদের ওয়েবসাইটে উপস্থিতি জানান এবং সিয়ার জন্য আশীর্বাদ লিখুন।'},
   blessings_rsvp_link: {en: 'Leave a blessing on the RSVP page', bn: 'RSVP পাতায় আশীর্বাদ লিখুন'}
 });

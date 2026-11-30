@@ -29,13 +29,13 @@ Use visitor-facing “Coming soon” cards for future media. Do not show develop
 - Photos use natural proportions so faces, hands and feet are not cropped.
 - New rehearsal/event photos and the recording are pending; no invented media.
 
-## Native RSVP — organizer activation pending
+## Native RSVP — connected
 
-Evite is disconnected. `/rsvp.html` is the only RSVP destination. It displays a disabled preview until `SITE_CONFIG.rsvpAppsScriptUrl` is configured with the organizer's authorized Google Apps Script /exec URL.
+Evite is disconnected. `/rsvp.html` is the only RSVP destination. It embeds the organizer-authorized Google Apps Script form configured in `SITE_CONFIG.rsvpAppsScriptUrl`, with a direct form link as a fallback. Anonymous access to the deployed form was verified on November 30, 2026.
 
 Follow [apps-script/SETUP.md](apps-script/SETUP.md). Paste [apps-script/Install.gs](apps-script/Install.gs) into a new Google project owned by siamonaprt@gmail.com. Registrations are encrypted in `data/registrations.enc.txt` in this repository (created by setup). The encryption key and repo-scoped GitHub token exist only in private Script Properties. Do not commit either secret or plaintext guest records.
 
-Confirmation emails come from the authorized Gmail account. The maintenance trigger targets Friday 8 PM America/Toronto for a readable CSV backup to prithwirajt@yahoo.com. Pending confirmations wait for quota; uncertain sends require manual review. Activation and actual delivery must be verified before invitations go out.
+Confirmation emails come from the authorized Gmail account. The maintenance trigger targets Friday 8 PM America/Toronto for a readable CSV backup to prithwirajt@yahoo.com. Pending confirmations wait for quota; uncertain sends require manual review. The website is connected; an organizer test submission and actual confirmation/backup delivery still need to be verified before invitations go out.
 
 Blessing entry exists only on the RSVP page. Approval is explicit through the organizer script; only consented, approved names and messages enter `rsvp-blessings.json`. The existing legacy service remains a read-only source for previously approved messages on the homepage.
 
