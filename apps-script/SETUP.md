@@ -112,3 +112,20 @@ Check the fine-grained token under https://github.com/settings/personal-access-t
 Save the token permissions. If creating a replacement token, replace only GITHUB_TOKEN in the Google project's Script Properties. Never send the token in chat.
 
 Replace the Google editor's Code.gs with the latest entire Install.gs, save, then run runSetup again. This version safely retries an initial rejected write while keeping the original key and advancing the reserved nonce counter. Do NOT delete or reset ENCRYPTION_KEY, KEY_ID or NONCE_COUNTER; replacing source code leaves Script Properties intact.
+
+
+
+## December 1: remove the guest Google-account dependency
+
+The website now supports a native form at shivanshi.ca/rsvp.html. A stateless server relay sends only RSVP challenge/submission requests to Apps Script. Guest browsers never load Google pages, frames, cookies, or scripts. Registrations remain exclusively in the existing encrypted GitHub file; the relay does not store them. Gmail confirmations, Friday backups, and moderation remain unchanged.
+
+For an existing installation:
+1. Open the existing **Sia RSVP** Apps Script project as siamonaprt@gmail.com.
+2. Next to Files, click **+ → Script**, and name it **Api**. Replace its starter function with all of [Api.gs](Api.gs). Save.
+3. Choose **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy** on the existing web app. Keep **Execute as: Me** and **Who has access: Anyone**. The existing /exec URL stays the same.
+4. Do not run setup again, change encryption properties, regenerate keys, or create a new project.
+5. Open https://shivanshi.ca/rsvp.html in your normal browser. Submit your own RSVP and verify the confirmation email.
+
+New installations using the updated Install.gs already contain Api.gs. Do not paste Api.gs separately into those projects.
+
+Until the deployed Google version includes doPost, the native page will show an availability message and will not claim a successful save. A timeout keeps the same signed request and frozen payload for safe retry; it never silently creates a second registration. The relay is deployed in the existing Blessings for Sia service, at /api/rsvp/challenge and /api/rsvp/submit. Its source is mirrored under server/rsvp-relay.ts in this repository.
