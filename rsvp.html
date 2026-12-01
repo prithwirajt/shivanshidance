@@ -1,15 +1,21 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>RSVP · Sia’s Arangetram</title><link rel="icon" href="/icons/dance.svg"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/rsvp.css?v=rsvp-direct-20261130"></head>
-<body><a class="skip-link" href="#main">Skip to content</a>
-<header class="rsvp-header"><a href="/">Sia’s Arangetram</a></header>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>RSVP · Sia’s Arangetram</title><link rel="icon" href="/icons/dance.svg"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/rsvp.css?v=native-api-20261201"></head>
+<body><a class="skip-link" href="#main">Skip to content</a><header class="rsvp-header"><a href="/">Sia’s Arangetram</a></header>
 <main id="main" class="rsvp-page"><span class="eyebrow">Join the celebration</span><h1>RSVP for Sia’s Arangetram</h1>
 <p>Please send one reply for your family or group. Include yourself in the guest count.</p>
-<div class="rsvp-launch">
-<p>Let us know whether you can join us, and share an optional blessing for Sia.</p>
-<a id="directForm" class="btn btn-primary" href="https://script.google.com/macros/s/AKfycbzeugqrKHe4ZmZbBYWx-xDZ_UcdQL06z4W0ZM4PDoLPTxv_xu-LugLsRyw1hiuKdFtU/exec">Open RSVP form</a>
-<p class="field-help">The form opens on Google Apps Script. No Google sign-in is required. After sending your reply, you can return to Sia’s website.</p>
-</div>
-<p class="field-help">Your contact details stay private. Blessings appear on the website only with your permission and family approval.</p>
-<details class="rsvp-help"><summary>Trouble opening the form?</summary><p>If Google shows “Unable to open the file,” try opening this page in a private or incognito browser window, then select “Open RSVP form.” You do not need to sign in.</p></details>
-<noscript><p>Please enable JavaScript to complete the RSVP form.</p></noscript>
-<p><a href="/">Return to the home page</a></p></main><script src="/site-config.js?v=rsvp-direct-20261130"></script><script src="/rsvp.js?v=rsvp-direct-20261130" defer></script></body></html>
+<p>April 24, 2027 · Arrival 4 PM · Lester B. Pearson Memorial Theatre, Brampton</p>
+<div id="connectionNotice" class="rsvp-notice"><p id="connectionStatus" role="status">Preparing your RSVP form…</p><button id="retryConnection" type="button" class="btn" hidden>Try again</button></div>
+<noscript><p>Please enable JavaScript to send your RSVP.</p></noscript>
+<form id="nativeRsvp"><fieldset id="entryFields" disabled><legend class="sr-only">Your RSVP details</legend><div class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<label for="guestName">Your full name <span>(required)</span></label><input id="guestName" name="name" autocomplete="name" maxlength="100" required>
+<label for="guestEmail">Email address <span>(required)</span></label><input id="guestEmail" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="emailHelp"><p id="emailHelp" class="field-help">We’ll use this address for your confirmation and event updates.</p>
+<label for="guestPhone">Phone number <span>(required)</span></label><input id="guestPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" required>
+<label for="attendance">Will you join us?</label><select id="attendance" name="attendance" required><option value="">Please choose</option><option value="yes">Yes, I / we will attend</option><option value="no">Sorry, I / we cannot attend</option><option value="blessing">I’m here to leave a blessing only</option></select>
+<fieldset id="party" hidden disabled><legend>Guests attending, including you</legend><div class="guest-counts"><div><label for="adults">Adults</label><input id="adults" name="adults" type="number" min="0" max="100" step="1" value="1" required></div><div><label for="children">Children</label><input id="children" name="children" type="number" min="0" max="100" step="1" value="0" required></div></div><p>Total guests: <output id="total" for="adults children" aria-live="polite">1</output></p></fieldset>
+<label for="blessing">A blessing for Sia <span>(optional)</span></label><textarea id="blessing" name="blessing" rows="5" maxlength="200" placeholder="Share a wish, a memory, or a few words from your heart…" aria-describedby="blessingHelp blessingCounter"></textarea><p id="blessingHelp" class="field-help">Up to 200 characters. Blessings appear on the blessings board only after family approval.</p><output id="blessingCounter" for="blessing" aria-live="polite">0 / 200</output>
+<label class="rsvp-consent"><input type="checkbox" name="publishConsent" id="publishConsent"> You may display my name and blessing after family approval. Leave unchecked to keep the blessing private.</label>
+<p class="field-help">Your email address, phone number and attendance details will not appear on the public website.</p>
+</fieldset><button id="send" class="btn btn-primary" type="submit" disabled>Send my reply</button>
+<p id="rsvpStatus" role="status"></p>
+</form><section id="success" hidden tabindex="-1" aria-labelledby="successTitle"><h2 id="successTitle">Your reply is saved</h2><p id="receipt"></p><p id="emailResult"></p><p>Any blessing shared for publication will appear only after family approval.</p><a class="btn btn-primary return-home" href="/">Confirmed — return to the home page</a></section></main>
+<script src="/rsvp.js?v=native-api-20261201" defer></script></body></html>

@@ -1,8 +1,99 @@
 (() => {
 'use strict';
-const url = typeof SITE_CONFIG !== 'undefined' ? SITE_CONFIG.rsvpAppsScriptUrl : '';
-if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url || '')) return;
-// Open as a top-level page: Google account/cookie state can break embedded apps.
-const link = document.getElementById('directForm');
-if (link) link.href = url;
+const api = 'https://sia-blessings.nmims-monalisa.chatgpt.site/api/rsvp';
+const byId = id => document.getElementById(id), form = byId('nativeRsvp');
+let challenge = '', issuedAt = 0, busy = false, saved = false, pending = null;
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function request(path, payload) {
+  const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 75000);
+  try {
+    const response = await fetch(api + path, {method: payload ? 'POST' : 'GET', credentials:'omit', cache:'no-store', referrerPolicy:'no-referrer', signal:controller.signal,
+      ...(payload ? {headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)} : {})});
+    const result = await response.json();
+    if (!result || typeof result !== 'object') throw new Error('Invalid response');
+    return result;
+  } finally { clearTimeout(timeout); }
+}
+function party() {
+  const yes = byId('attendance').value === 'yes';
+  byId('party').hidden = !yes; byId('party').disabled = !yes;
+  const a = Number(byId('adults').value), c = Number(byId('children').value);
+  const valid = Number.isInteger(a) && Number.isInteger(c) && a >= 0 && c >= 0 && a+c >= 1 && a+c <= 100;
+  byId('adults').setCustomValidity(yes && !valid ? 'Enter 1–100 total guests including yourself.' : '');
+  byId('total').textContent = yes && valid ? a+c : 0;
+  byId('blessing').required = byId('attendance').value === 'blessing';
+}
+async function connect() {
+  byId('retryConnection').hidden = true;
+  byId('connectionNotice').hidden = false;
+  byId('connectionStatus').textContent = 'Preparing your RSVP form…';
+  try {
+    const result = await request('/challenge');
+    if (!result.ok || typeof result.challenge !== 'string') throw new Error('Unavailable');
+    challenge = result.challenge; issuedAt = Date.now();
+    byId('connectionNotice').hidden = true;
+    byId('entryFields').disabled = false; byId('send').disabled = false;
+    party(); return true;
+  } catch {
+    byId('connectionStatus').textContent = 'The RSVP service is temporarily unavailable. Please try again shortly.';
+    byId('retryConnection').hidden = false;
+    byId('entryFields').disabled = true; byId('send').disabled = true;
+    return false;
+  }
+}
+['attendance','adults','children'].forEach(id => byId(id).addEventListener('input',party));
+byId('blessing').addEventListener('input', () => {
+  const n = Array.from(byId('blessing').value).length;
+  byId('blessingCounter').textContent = n + ' / 200';
+  byId('blessing').setCustomValidity(n > 200 ? 'Maximum 200 characters.' : '');
+});
+byId('retryConnection').addEventListener('click',connect);
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (busy || saved) return;
+  if (!pending) { party(); if (!form.reportValidity()) return; }
+  busy = true; byId('send').disabled = true;
+  try {
+    if (!pending) {
+      // Refresh only before any submission attempt. Never replace a token after an ambiguous save.
+      if (!challenge || Date.now()-issuedAt > 6000000) {
+        if (!(await connect())) return;
+        byId('send').disabled = true;
+      }
+      const input = {};
+      ['name','email','phone','attendance','adults','children','blessing','website'].forEach(name => input[name] = form.elements[name].value);
+      input.publishConsent = byId('publishConsent').checked; input.challenge = challenge;
+      pending = Object.freeze(input);
+    }
+    byId('entryFields').disabled = true;
+    byId('rsvpStatus').textContent = 'Saving your reply… Please keep this page open.';
+    await wait(Math.max(0, 1700-(Date.now()-issuedAt)));
+    const result = await request('/submit',pending);
+    if (result.ok && result.saved === true && typeof result.reference === 'string') {
+      saved = true; form.hidden = true; byId('success').hidden = false;
+      byId('receipt').textContent = 'Reference: ' + result.reference;
+      byId('emailResult').textContent = result.emailStatus === 'sent' ? 'Your confirmation email has been sent. Please check your inbox and spam folder.' : 'Your reply is saved. Your confirmation email is pending; please do not submit another reply.';
+      byId('success').focus(); return;
+    }
+    if (result.code === 'INVALID_INPUT') {
+      pending = null; byId('entryFields').disabled = false;
+      byId('send').textContent = 'Send my reply';
+      byId('rsvpStatus').textContent = result.message || 'Please check your information.';
+      return;
+    }
+    if (result.code === 'SESSION_EXPIRED') {
+      byId('rsvpStatus').textContent = 'This reply could not be confirmed because the session expired. Please contact siamonaprt@gmail.com before submitting again.';
+      byId('send').hidden = true; return;
+    }
+    throw new Error('Save not confirmed');
+  } catch {
+    // Freeze fields and reuse the original token AND payload on every retry.
+    byId('rsvpStatus').textContent = 'We could not confirm the save. Your entries are still here. Use “Retry this reply” to safely check or finish the same reply; please keep this page open.';
+    byId('send').textContent = 'Retry this reply';
+  } finally {
+    busy = false;
+    if (!saved && byId('connectionNotice').hidden) byId('send').disabled = false;
+  }
+});
+party(); connect();
 })();

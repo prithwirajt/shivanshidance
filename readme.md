@@ -31,7 +31,7 @@ Use visitor-facing “Coming soon” cards for future media. Do not show develop
 
 ## Native RSVP — connected
 
-Evite is disconnected. `/rsvp.html` is the only RSVP destination. It provides a prominent link to the organizer-authorized Google Apps Script form configured in `SITE_CONFIG.rsvpAppsScriptUrl`. The form opens as a top-level page because the embedded Google panel failed in the organizer’s browser. The static link also works if the site’s configuration script cannot load. Anonymous access to the deployed form was verified on November 30, 2026. If Google shows a file-access error, try a private browser window without signing in; Google documents that Apps Script does not support multiple simultaneous Google-account sessions. This workaround still needs verification in the affected organizer browser.
+Evite is disconnected. `/rsvp.html` contains the native RSVP form. Guest browsers call only the existing public Blessings service at `/api/rsvp/challenge` and `/api/rsvp/submit`, with credentials omitted; that service calls Google Apps Script server-to-server. No guest Google sign-in, Google frame, or Google script is involved. The relay stores no registrations or backups. The organizer must add `apps-script/Api.gs` and update the existing Google deployment before the native form can accept replies. See the December 1 upgrade steps in SETUP.md. A failed connection displays an availability notice; a successful page load alone is not proof that saving/email delivery works.
 
 Follow [apps-script/SETUP.md](apps-script/SETUP.md). Paste [apps-script/Install.gs](apps-script/Install.gs) into a new Google project owned by siamonaprt@gmail.com. Registrations are encrypted in `data/registrations.enc.txt` in this repository (created by setup). The encryption key and repo-scoped GitHub token exist only in private Script Properties. Do not commit either secret or plaintext guest records.
 
@@ -76,4 +76,5 @@ Each numbered task was committed independently. Canonical URL, Open Graph metada
 Pending: Cloudflare Web Analytics public site token and dashboard verification. Social URL placeholders are intentionally empty until real profile links are supplied.
 
 Checks: JavaScript syntax; English/Bengali key coverage; unique HTML IDs and anchor targets; event timestamps and calendar CRLF; image dimensions; numeric colour contrast; disabled/Do Not Track/Global Privacy Control analytics behavior. No physical-phone or browser UI test was performed.
+
 
