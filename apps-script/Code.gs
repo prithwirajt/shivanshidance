@@ -155,6 +155,37 @@ function sendConfirmation_(state, row) {
   write_(state); // If this fails, stored 'sending' is NOT automatically re-sent.
 }
 
+
+function reviewSignature_(value) {
+  return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(
+    'sia-organizer-review-v1:'+value, props_().getProperty('ENCRYPTION_KEY'))).replace(/=+$/,'');
+}
+function reviewContent_(r) { return reviewSignature_(JSON.stringify([r.name,r.blessing])); }
+function reviewToken_(r) {
+  const value = [r.id,Date.now()+14*86400000,reviewContent_(r)].join('.');
+  return value+'.'+reviewSignature_(value);
+}
+function reviewFromMail_(req) {
+  const fail = code => ({ok:false,code:code});
+  if (!req || !['approve','hide'].includes(req.decision) || typeof req.token !== 'string'
+    || !/^[a-f0-9-]{36}\.\d{13}\.[A-Za-z0-9_-]{43}\.[A-Za-z0-9_-]{43}$/i.test(req.token)) return fail('INVALID_LINK');
+  const parts = req.token.split('.'), signature=reviewSignature_(parts.slice(0,3).join('.'));
+  let diff=0; for(let i=0;i<43;i++) diff |= signature.charCodeAt(i)^parts[3].charCodeAt(i);
+  if(diff || Number(parts[1]) < Date.now()) return fail('INVALID_LINK');
+  return locked_(() => {
+    const state=read_(), r=state.records.find(row=>row.id===parts[0]);
+    if (!r || !r.blessing || r.publishConsent !== true || reviewContent_(r)!==parts[2]) return fail('INVALID_LINK');
+    const next=req.decision==='approve'?'approved':'hidden';
+    if (r.blessingStatus !== 'pending' && (r.blessingStatus!==next || r.mailDecision!==next)) return fail('ALREADY_REVIEWED');
+    if (r.blessingStatus==='pending') {
+      r.blessingStatus=next; r.mailDecision=next; r.wallSyncPending=next==='approved'; write_(state);
+    }
+    // Persist the decision first. A failed public write can be retried without changing it.
+    if (r.wallSyncPending) { publishBlessings_(state); r.wallSyncPending=false; write_(state); }
+    return {ok:true,status:next};
+  });
+}
+
 function organizerBody_(r) {
   const answer = {yes:'Attending', no:'Not attending', blessing:'Blessing only'}[r.attendance];
   return ['New RSVP for Sia’s Arangetram', '', 'Guest: '+r.name, 'Reply: '+answer,
@@ -165,7 +196,12 @@ function organizerBody_(r) {
 }
 function notifyOrganizers_(state,r) {
   if (r.organizerEmailStatus !== 'pending' || MailApp.getRemainingDailyQuota() < 4) return;
-  const body = organizerBody_(r);
+  let body = organizerBody_(r);
+  if (r.blessing && r.publishConsent === true && r.blessingStatus === 'pending') {
+    const link='https://shivanshi.ca/blessing-review.html#'+reviewToken_(r);
+    body += '\n\nApprove blessing: '+link+'/approve\nKeep off the wall: '+link+'/hide'+
+      '\nConfirm your choice on the next screen. The first decision counts for all organizers. Links expire in 14 days; do not forward.';
+  }
   r.organizerEmailStatus = 'sending'; write_(state);
   try {
     MailApp.sendEmail({to:'prithwirajt@yahoo.com,nmims.monalisa@gmail.com,siamonaprt@gmail.com',
@@ -202,6 +238,7 @@ function maintenance_() {
     const [date, day, hour] = local.split('|');
     if (day === '5' && Number(hour) >= 20) backup_(state, date);
     state.records.filter(r => r.emailStatus === 'pending').slice(0, 10).forEach(r => sendConfirmation_(state, r));
+    if (state.records.some(r => r.wallSyncPending)) { publishBlessings_(state); state.records.forEach(r=>{ if(r.wallSyncPending) r.wallSyncPending=false; }); write_(state); }
     state.records.filter(r => r.organizerEmailStatus === 'pending').slice(0, 10).forEach(r => notifyOrganizers_(state,r));
   });
 }

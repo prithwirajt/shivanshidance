@@ -129,3 +129,11 @@ For an existing installation:
 New installations using the updated Install.gs already contain Api.gs. Do not paste Api.gs separately into those projects.
 
 Until the deployed Google version includes doPost, the native page will show an availability message and will not claim a successful save. A timeout keeps the same signed request and frozen payload for safe retry; it never silently creates a second registration. The relay is deployed in the existing Blessings for Sia service, at /api/rsvp/challenge and /api/rsvp/submit. Its source is mirrored under server/rsvp-relay.ts in this repository.
+
+
+## Organizer alerts and email blessing review
+New replies alert prithwirajt@yahoo.com, nmims.monalisa@gmail.com and siamonaprt@gmail.com after the encrypted save, separately from the guest receipt. Alerts apply only to new records. Each alert counts as three recipients against the Google email quota. If quota is low, maintenance retries pending alerts; ambiguous sends are not automatically repeated. Friday backups are unchanged.
+
+For approved-to-share submissions the alert includes the guest’s message and private 14-day links. Choose Approve or Keep off the wall in the email, then confirm on the website. Opening a link does not change a record. Anyone holding that link can decide on that single blessing, so do not forward the email. Private or empty blessings have no links. The first decision wins; the existing owner review remains available for expired links or later corrections.
+
+Upgrade an existing single-file installation: replace Code.gs with the latest complete Install.gs. If Api.gs was added separately in December, clear its contents (the same functions are now in the bundle). Save, then edit the existing web-app deployment to use a new version. Do not rerun setup or change Script Properties. In multi-file source installations update Code.gs and Api.gs together instead. Verify the three organizer inboxes on the next new RSVP, and test a consented blessing before relying on email review.
