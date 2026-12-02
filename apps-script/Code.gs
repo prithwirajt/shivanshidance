@@ -129,11 +129,12 @@ function submitRsvp(input) {
       const now = Date.now();
       const recent = state.records.filter(r => now - Date.parse(r.createdAt) < 86400000);
       if (recent.length >= 200 || recent.filter(r => now - Date.parse(r.createdAt) < 3600000).length >= 50 || recent.filter(r => r.email === row.email).length >= 3) throw new Error('Reply limit reached. Please try later or contact the family.');
-      record = Object.assign(row, {id: Utilities.getUuid(), requestId: requestId, createdAt: new Date().toISOString(), emailStatus: 'pending'});
+      record = Object.assign(row, {id: Utilities.getUuid(), requestId: requestId, createdAt: new Date().toISOString(), emailStatus: 'pending', organizerEmailStatus: 'pending'});
       state.records.push(record);
       write_(state); // Receipt is returned ONLY after durable encrypted storage.
     }
     try { sendConfirmation_(state, record); } catch (_) { /* Saved reply remains valid; worker will handle pending mail. */ }
+    try { notifyOrganizers_(state, record); } catch (_) { /* Preserve the guest receipt. */ }
     return {saved: true, reference: record.id, emailStatus: record.emailStatus};
   });
 }
@@ -153,6 +154,27 @@ function sendConfirmation_(state, row) {
   } catch (_) { row.emailStatus = 'uncertain'; }
   write_(state); // If this fails, stored 'sending' is NOT automatically re-sent.
 }
+
+function organizerBody_(r) {
+  const answer = {yes:'Attending', no:'Not attending', blessing:'Blessing only'}[r.attendance];
+  return ['New RSVP for Sia’s Arangetram', '', 'Guest: '+r.name, 'Reply: '+answer,
+    'Adults: '+r.adults+'   Children: '+r.children+'   Total: '+r.total,
+    'Email: '+r.email, 'Phone: '+r.phone, 'Reference: '+r.id,
+    r.blessing ? '\nBlessing: '+r.blessing : '\nNo blessing included.',
+    r.blessing ? (r.publishConsent ? 'Permission to publish: yes. Family review required.' : 'Private blessing — do not publish.') : ''].join('\n');
+}
+function notifyOrganizers_(state,r) {
+  if (r.organizerEmailStatus !== 'pending' || MailApp.getRemainingDailyQuota() < 4) return;
+  const body = organizerBody_(r);
+  r.organizerEmailStatus = 'sending'; write_(state);
+  try {
+    MailApp.sendEmail({to:'prithwirajt@yahoo.com,nmims.monalisa@gmail.com,siamonaprt@gmail.com',
+      name:'Sia’s Arangetram',subject:'New RSVP for Sia’s Arangetram',body:body});
+    r.organizerEmailStatus = 'sent';
+  } catch (_) { r.organizerEmailStatus = 'uncertain'; }
+  write_(state);
+}
+
 function csv_(records) {
   const fields = ['id','createdAt','name','email','phone','attendance','adults','children','total','blessing','publishConsent','blessingStatus','emailStatus'];
   const cell = x => {
@@ -180,6 +202,7 @@ function maintenance_() {
     const [date, day, hour] = local.split('|');
     if (day === '5' && Number(hour) >= 20) backup_(state, date);
     state.records.filter(r => r.emailStatus === 'pending').slice(0, 10).forEach(r => sendConfirmation_(state, r));
+    state.records.filter(r => r.organizerEmailStatus === 'pending').slice(0, 10).forEach(r => notifyOrganizers_(state,r));
   });
 }
 function setup_() {
