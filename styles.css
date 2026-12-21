@@ -484,7 +484,7 @@ body.lightbox-open { overflow: hidden; }
 
 /* Accompanying musicians, in programme order. */
 .musicians-intro { text-align: center; color: var(--ink-soft); margin: 0 auto 2rem; }
-.musicians-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.musicians-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; max-width: 1120px; margin-inline: auto; }
 .musician-profile { min-width: 0; background: white; border-radius: var(--radius); overflow: hidden; }
 .musician-photo { position: relative; height: 320px; padding: 0; overflow: hidden; background: var(--ivory-2); }
 .musician-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
@@ -558,3 +558,24 @@ body.lightbox-open { overflow: hidden; }
 .blessings-text-button { border:0; background:transparent; color:var(--maroon); text-decoration:underline; font:inherit; cursor:pointer; padding:.65rem; }
 .blessings-text-button:focus-visible { outline:2px solid var(--maroon); }
 @media(max-width:600px) { #blessingForm {padding:0 1.15rem 1.3rem}.blessing-compose summary{font-size:1.2rem}.blessings-wall{columns:1}.blessings-intro{font-size:1.05rem} }
+
+
+/* December 2026 Arangetram event refinements */
+.academy-link-block { display:flex; align-items:center; gap:1rem; margin-top:1.25rem; padding:1rem; border:1px solid var(--gold-light); border-radius:var(--radius); background:var(--ivory-2); }
+.academy-link-block img { display:block; width:112px; height:auto; flex:0 0 112px; border-radius:50%; }
+.academy-link-block p { margin:0; }
+.academy-link-block a { color:var(--maroon); text-underline-offset:3px; }
+.event-grid.event-grid--people { grid-template-columns:repeat(3,minmax(0,1fr)); max-width:1040px; margin-inline:auto; }
+.evening-programme { max-width:880px; margin:3rem auto 0; padding:2rem; background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); }
+.evening-programme h3 { color:var(--maroon); text-align:center; margin-bottom:1.25rem; }
+.audience-note { max-width:880px; margin:1.25rem auto 2.5rem; padding:1.15rem 1.25rem; border-left:4px solid var(--gold); background:var(--ivory-2); color:var(--ink); line-height:1.65; }
+.audience-note strong { color:var(--maroon); }
+.event-extra.event-extra--single { grid-template-columns:1fr; max-width:880px; margin-inline:auto; }
+@media (max-width:900px) {
+  .event-grid.event-grid--people { grid-template-columns:1fr; max-width:640px; }
+}
+@media (max-width:600px) {
+  .academy-link-block { align-items:flex-start; }
+  .academy-link-block img { width:88px; flex-basis:88px; }
+  .evening-programme { padding:1.5rem 1.1rem; }
+}
