@@ -614,3 +614,49 @@ Object.assign(I18N, {
   rsvp_native_note: {en: 'Reply on our website and leave an optional blessing for Sia.', bn: 'আমাদের ওয়েবসাইটে উপস্থিতি জানান এবং সিয়ার জন্য আশীর্বাদ লিখুন।'},
   blessings_rsvp_link: {en: 'Leave a blessing on the RSVP page', bn: 'RSVP পাতায় আশীর্বাদ লিখুন'}
 });
+
+
+/* December 21, 2026 event and artist updates. Later assignments intentionally override earlier copy. */
+Object.assign(I18N, {
+  "guru_sources": {
+    "en": "<a href=\"https://www.sanjuktabanerjee.org/\" target=\"_blank\" rel=\"noopener noreferrer\">Official artist profile</a> · <a href=\"https://www.sanjuktabanerjee.org/about/saugandhikam-dance-acandemy\" target=\"_blank\" rel=\"noopener noreferrer\">Saugandhikam Dance Academy</a>"
+  },
+  "event_music_h": { "en": "Musicians" },
+  "event_music_p": {
+    "en": "<a href=\"musicians.html\">Meet the accompanying artists</a><br />Vocal · Mridangam · Flute · Nattuvangam"
+  },
+  "event_guest_h": { "en": "Chief Guest" },
+  "event_guest_p": { "en": "<strong>To Be Announced</strong>" },
+  "event_emcee_h": { "en": "Emcee" },
+  "event_emcee_p": {
+    "en": "<a href=\"emcee.html\">Meet the emcee</a><br />Indrani Ghosh"
+  },
+  "sched_h": { "en": "Evening Programme" },
+  "sched_time_1": { "en": "4:00–4:30 PM" },
+  "sched_1": { "en": "Guest arrival &amp; seating" },
+  "sched_time_2": { "en": "4:30–6:00 PM" },
+  "sched_2": { "en": "Arangetram · First half" },
+  "sched_time_3": { "en": "6:00–6:30 PM" },
+  "sched_3": { "en": "Intermission &amp; snacks" },
+  "sched_time_4": { "en": "6:30–7:30 PM" },
+  "sched_4": { "en": "Arangetram · Second half" },
+  "sched_time_5": { "en": "7:30–8:00 PM" },
+  "sched_5": { "en": "Meet &amp; greet" },
+  "sched_time_6": { "en": "8:00 PM onwards" },
+  "sched_6": { "en": "Dinner in the lobby" },
+  "calendar_note": {
+    "en": "Arrival and seating from 4:00 PM. Performance 4:30–7:30 PM with a 6:00–6:30 PM intermission; meet &amp; greet follows, with dinner from 8:00 PM."
+  },
+  "social_pending": {
+    "en": "Follow Sia’s Arangetram on Facebook and Instagram for updates."
+  },
+  "musicians_title": { "en": "The Accompanying Artists" },
+  "musicians_intro": {
+    "en": "The live artists accompanying Sia throughout her Arangetram."
+  },
+  "musician_sanjukta_name": { "en": "Dr. Sanjukta Banerjee" },
+  "musician_sanjukta_role": { "en": "Nattuvangam · Guru" },
+  "musician_sanjukta_bio": {
+    "en": "Dr. Sanjukta Banerjee is an Indo-Canadian classical dancer, choreographer and educator whose practice spans Bharatanatyam, Mohiniyattam and Kathakali. She holds a PhD in Dance from York University and trained at Kolkata Kalamandalam under Kalamandalam P. Govindan Kutty and Dr. Thankamani Kutty. As Sia’s Guru and founder and artistic director of Saugandhikam Dance Academy, she will lead the recital through nattuvangam, conducting the rhythmic syllables and guiding the dancer and live ensemble through the performance."
+  }
+});
