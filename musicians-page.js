@@ -21,6 +21,8 @@ function applyLanguage(lang) {
   document.querySelectorAll('.lang-opt').forEach(el => {
     el.classList.toggle('active', el.dataset.lang === currentLang);
   });
+  document.querySelector('.nav-toggle').setAttribute('aria-label', currentLang === 'bn' ? 'মেনু' : 'Menu');
+  document.querySelector('#langToggle').setAttribute('aria-label', currentLang === 'bn' ? 'Switch to English' : 'বাংলা ভাষা নির্বাচন করুন');
   renderCountdown();
 }
 
@@ -76,54 +78,6 @@ function renderCountdown() {
   const box = (n, key) => `<div class="cd-box"><span class="cd-num">${n}</span><span class="cd-label">${t(key)}</span></div>`;
   el.innerHTML = box(days, 'cd_days') + box(hours, 'cd_hours') + box(minutes, 'cd_mins') + box(seconds, 'cd_secs');
 }
-
-const navToggle = document.querySelector('.nav-toggle');
-const navLinks = document.querySelector('.nav-links');
-const mobileNav = window.matchMedia('(max-width: 900px)');
-function closeMenu(returnFocus = true) {
-  const wasOpen = navLinks?.classList.contains('open');
-  navLinks?.classList.remove('open');
-  navToggle?.setAttribute('aria-expanded', 'false');
-  if (wasOpen && returnFocus && mobileNav.matches) navToggle.focus();
-}
-navToggle?.addEventListener('click', () => {
-  if (navLinks.classList.contains('open')) { closeMenu(); return; }
-  navLinks.classList.add('open');
-  navToggle.setAttribute('aria-expanded', 'true');
-  navLinks.querySelector('a[href], button')?.focus();
-});
-navLinks?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  closeMenu(false);
-  const target = document.getElementById(link.hash.slice(1));
-  if (target) {
-    target.setAttribute('tabindex', '-1');
-    target.focus({ preventScroll: true });
-  }
-}));
-document.addEventListener('keydown', event => {
-  if (!mobileNav.matches || !navLinks.classList.contains('open')) return;
-  if (event.key === 'Escape') { event.preventDefault(); closeMenu(); }
-  if (event.key === 'Tab') {
-    const items = [...navLinks.querySelectorAll('a[href], button:not([disabled])')];
-    const first = items[0], last = items[items.length - 1];
-    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); navToggle.focus(); }
-    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); navToggle.focus(); }
-    else if (document.activeElement === navToggle) { event.preventDefault(); (event.shiftKey ? last : first).focus(); }
-  }
-});
-document.addEventListener('click', event => {
-  if (navLinks.classList.contains('open') && !event.target.closest('#navbar')) closeMenu(navLinks.contains(document.activeElement));
-});
-mobileNav.addEventListener('change', () => {
-  const focusedInPanel = navLinks.contains(document.activeElement);
-  closeMenu(false);
-  if (mobileNav.matches && focusedInPanel) navToggle.focus();
-  if (!mobileNav.matches && document.activeElement === navToggle) navLinks.querySelector('a[href]')?.focus();
-});
-window.addEventListener('scroll', () => {
-  document.getElementById('navbar')?.classList.toggle('scrolled', window.scrollY > 20);
-}, { passive: true });
-
 
 applyLanguage(currentLang);
 if (preferredLang === 'bn') requestLanguage('bn');
