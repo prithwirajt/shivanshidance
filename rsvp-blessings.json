@@ -1,3 +1,8 @@
 {
-  "blessings": []
+  "blessings": [
+    {
+      "name": "Testing the rsvp",
+      "message": "Shivanshi is great? I am testing blessing"
+    }
+  ]
 }
