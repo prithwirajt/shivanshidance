@@ -7,9 +7,8 @@
 - 4:30–7:30 PM: Arangetram including a 30-minute intermission.
 - Intermission start: TBA; do not invent a start time.
 - 8:00 PM onwards: vegetarian dinner.
-- Fairview Library Theatre, 35 Fairview Mall Drive, Toronto, ON M2J 4S4.
+- Lester B. Pearson Memorial Theatre, 150 Central Park Drive, Brampton, ON L6T 1B4.
 - Musicians, special guest, final repertoire and parking guidance: TBA.
-- Address source: https://tpl.ca/locations/fv/
 
 ## Editing
 
