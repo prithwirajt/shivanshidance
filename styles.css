@@ -594,3 +594,70 @@ body.lightbox-open { overflow: hidden; }
   .hero-academy { gap:.65rem; }
   .hero-academy .hero-kicker { font-size:.78rem; letter-spacing:1.3px; }
 }
+
+/* Design polish refinements (#6-#10) */
+
+/* #6 Gallery grid balance & portrait cropping */
+.dance-portraits { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.dance-portraits.guru-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.dance-portraits .gallery-photo img { object-position: top center; }
+.dance-portraits .gallery-photo--full img { object-fit: contain; object-position: center; background: var(--ivory-2); }
+@media (max-width: 900px) {
+  .dance-portraits, .dance-portraits.guru-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.media-updates { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.media-updates:has(> .media-card:only-child) {
+  grid-template-columns: 1fr; max-width: 760px; margin-left: auto; margin-right: auto;
+}
+.media-updates > .media-card:only-child {
+  display: flex; align-items: center; justify-content: center;
+  gap: 1.25rem; text-align: left; padding: 1.25rem 1.75rem;
+}
+.media-updates > .media-card:only-child .line-icon { flex: 0 0 36px; }
+.media-updates > .media-card:only-child h3 { margin: 0 0 0.2rem; }
+@media (max-width: 600px) {
+  .media-updates > .media-card:only-child {
+    flex-direction: column; text-align: center; gap: 0.65rem; padding: 1.5rem 1.25rem;
+  }
+}
+
+/* #7 Footer copyright & legal text contrast (WCAG AA >= 4.5:1) */
+.footer-fine { color: rgba(251, 246, 236, 0.85); }
+.privacy-note, .privacy-note summary { color: rgba(251, 246, 236, 0.9); }
+
+/* #8 Blessings full-bleed band & vertical pacing */
+.blessings-section { max-width: 100%; background: var(--ivory-2); }
+.blessings-section > * { max-width: 1150px; margin-left: auto; margin-right: auto; }
+.section { padding: 4.25rem 1.5rem; }
+.hero { min-height: 100svh; }
+@media (max-width: 900px) {
+  .hero { min-height: 0; }
+}
+
+/* #9 Modern social pill buttons */
+.social-links a {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.65rem 1.35rem; border: 1.5px solid var(--maroon); border-radius: 999px;
+  color: var(--maroon); background: #fff; text-decoration: none; font-weight: 500;
+  transition: background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.social-links a:not([aria-disabled="true"]):hover {
+  background: var(--maroon); color: #fff; transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(74, 15, 15, 0.16);
+}
+.social-links [aria-disabled="true"] {
+  border-style: dashed; border-color: rgba(107, 26, 26, 0.35);
+  background: var(--ivory-2); color: var(--ink-soft); cursor: default;
+}
+
+/* #10 Header backdrop blur & faster scroll-reveal motion */
+#navbar {
+  background: rgba(255, 250, 240, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.reveal { transition: opacity 0.35s ease, transform 0.35s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
