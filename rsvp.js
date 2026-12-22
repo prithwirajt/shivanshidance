@@ -14,6 +14,43 @@ async function request(path, payload) {
     return result;
   } finally { clearTimeout(timeout); }
 }
+function setupWhatsappButton(submitted, reference) {
+  const btn = byId('rsvpWhatsappBtn');
+  if (!btn) return;
+  const rawPhone = (typeof window !== 'undefined' && window.SITE_CONFIG?.whatsappNumber)
+    || (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG?.whatsappNumber)
+    || '';
+  const phone = String(rawPhone).replace(/\D/g, '');
+  if (!phone) { btn.hidden = true; return; }
+  const statusLabels = { yes: 'Attending', no: 'Unable to attend', blessing: 'Sending blessings' };
+  const lines = [
+    "Namaste! I have completed my RSVP for Sia's Arangetram.",
+    '',
+    `Name: ${String(submitted?.name || '').trim()}`
+  ];
+  if (submitted?.attendance && statusLabels[submitted.attendance]) {
+    lines.push(`Status: ${statusLabels[submitted.attendance]}`);
+  }
+  if (submitted?.attendance === 'yes') {
+    const a = Number(submitted.adults) || 0, c = Number(submitted.children) || 0;
+    if (a + c > 0) lines.push(`Guests: ${a + c} (${a} adult${a === 1 ? '' : 's'}, ${c} child${c === 1 ? '' : 'ren'})`);
+  }
+  if (reference) lines.push(`Reference: ${reference}`);
+  lines.push(
+    '',
+    "Event: Sia's Arangetram (Saturday, April 24, 2027 · Arrival 4:00 PM · Performance 4:30 PM)",
+    'Venue: Lester B. Pearson Memorial Theatre, Brampton',
+    'Website: https://shivanshi.ca/'
+  );
+  btn.href = `https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`;
+  btn.hidden = false;
+  if (!btn.dataset.bound) {
+    btn.dataset.bound = '1';
+    btn.addEventListener('click', () => {
+      setTimeout(() => { window.location.href = 'index.html'; }, 300);
+    });
+  }
+}
 function party() {
   const yes = byId('attendance').value === 'yes';
   byId('party').hidden = !yes; byId('party').disabled = !yes;
@@ -73,6 +110,7 @@ form.addEventListener('submit', async event => {
       saved = true; form.hidden = true; byId('success').hidden = false;
       byId('receipt').textContent = 'Reference: ' + result.reference;
       byId('emailResult').textContent = result.emailStatus === 'sent' ? 'Your confirmation email has been sent. Please check your inbox and spam folder.' : 'Your reply is saved. Your confirmation email is pending; please do not submit another reply.';
+      setupWhatsappButton(pending, result.reference);
       byId('success').focus(); return;
     }
     if (result.code === 'INVALID_INPUT') {
