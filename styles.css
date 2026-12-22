@@ -660,4 +660,40 @@ body.lightbox-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+/* #11 Circular social icon buttons */
+.social-links a {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--maroon, #6B1A1A);
+  color: var(--maroon, #6B1A1A);
+  background: transparent;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+.social-links a:hover,
+.social-links a:focus-visible {
+  background-color: #6B1A1A;
+  color: #FBF6EC;
+  transform: translateY(-2px);
+}
+.social-icon {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+.social-links a span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
