@@ -28,3 +28,10 @@
   .rsvp-page .rsvp-academy h1 { font-size:clamp(1.4rem,5.5vw,1.75rem); }
   .rsvp-form-area { padding-inline:.3rem; }
 }
+.rsvp-success-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.85rem 1rem; margin-top:1.25rem; }
+.rsvp-page .rsvp-success-actions .return-home { margin-top:0; }
+#rsvpWhatsappBtn { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; padding:.78rem 1.45rem; border-radius:999px; background:#1F6F4A; color:#fff; font-family:inherit; font-size:.98rem; font-weight:600; line-height:1.2; text-decoration:none; box-shadow:0 4px 12px rgba(31,111,74,.22); transition:background-color .2s ease, transform .18s ease, box-shadow .2s ease; }
+#rsvpWhatsappBtn:hover { background:#18583b; transform:translateY(-1px); box-shadow:0 6px 16px rgba(31,111,74,.28); text-decoration:none; }
+#rsvpWhatsappBtn:active { transform:translateY(0); }
+#rsvpWhatsappBtn:focus-visible { outline:3px solid #906b27; outline-offset:3px; }
+.rsvp-whatsapp-icon { width:1.15rem; height:1.15rem; flex:none; display:block; }
