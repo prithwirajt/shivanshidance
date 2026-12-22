@@ -5,6 +5,6 @@ const SITE_CONFIG = Object.freeze({
   blessingsApiOrigin: 'https://sia-blessings.nmims-monalisa.chatgpt.site',
   // Public Cloudflare Web Analytics site token, not an API secret. Blank disables analytics.
   analyticsToken: '',
-  social: { youtube: 'https://youtube.com/@slaysia-8'', facebook: 'https://www.facebook.com/SiasArangetram/following', instagram: 'https://www.instagram.com/SiasArangetram/' }
+  social: { youtube: 'https://youtube.com/@slaysia-8', facebook: 'https://www.facebook.com/SiasArangetram/following', instagram: 'https://www.instagram.com/SiasArangetram/' }
 });
 
