@@ -44,6 +44,10 @@ function setupWhatsappButton(submitted, reference) {
   );
   btn.href = `https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`;
   btn.hidden = false;
+  // Let the link open its WhatsApp draft before navigating this tab.
+  btn.addEventListener('click', () => {
+    setTimeout(() => window.location.assign('/'), 0);
+  });
 }
 if (new URLSearchParams(location.search).get('reply') === 'blessing') form.elements.attendance.value = 'blessing';
 function party() {
