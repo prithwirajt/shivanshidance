@@ -154,7 +154,7 @@ body.lang-bn em { font-style: normal; font-weight: 600; }
 
 /* ================= HERO ================= */
 .hero {
-  position: relative; min-height: 100vh;
+  position: relative; min-height: 100vh; min-height: 100svh;
   display: flex; align-items: center; justify-content: flex-end;
   overflow: hidden;
 }
@@ -170,6 +170,7 @@ body.lang-bn em { font-style: normal; font-weight: 600; }
 .hero-content {
   position: relative; z-index: 2; color: var(--ivory);
   max-width: 620px; padding: 6rem 5vw 4rem; text-align: left;
+  background: rgba(30, 8, 8, .84);
 }
 .hero-kicker { color: var(--gold-soft); letter-spacing: 3px; text-transform: uppercase; font-size: 0.8rem; margin-bottom: 1rem; }
 .hero-title { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.05; color: #fff; }
@@ -309,7 +310,7 @@ code { background: rgba(107,26,26,0.08); padding: 1px 6px; border-radius: 4px; f
 .reveal.visible { opacity: 1; transform: none; }
 
 /* ================= RESPONSIVE ================= */
-@media (max-width: 900px) {
+@media (max-width: 1080px), (max-aspect-ratio: 11/10) {
   /* Give the photograph its own space so text never covers Sia's face. */
   .hero {
     display: flex; flex-direction: column; justify-content: flex-start;
@@ -317,18 +318,20 @@ code { background: rgba(107,26,26,0.08); padding: 1px 6px; border-radius: 4px; f
   }
   .hero-bg {
     position: relative; inset: auto; width: 100%;
-    height: clamp(340px, 95vw, 560px); flex-shrink: 0;
+    height: max(clamp(340px, 95vw, 560px), 66.667vw); flex-shrink: 0;
     background-size: cover; background-position: left top;
     transform: none;
   }
   .hero-overlay { display: none; }
   .hero-content {
     width: 100%; max-width: 620px; text-align: center;
-    padding: 2rem 1.5rem 4rem;
+    padding: 2rem 1.5rem 4rem; background: transparent;
   }
   .hero-tag { margin-left: auto; margin-right: auto; }
   .hero-meta { justify-content: center; }
   .hero-actions, .countdown { justify-content: center; }
+}
+@media (max-width: 900px) {
   .about-grid, .guru-grid, .event-extra { grid-template-columns: 1fr; }
   .guru-photo { order: -1; max-width: 320px; margin: 0 auto; }
   .about-photo { max-width: 320px; margin: 0 auto; }
@@ -425,9 +428,6 @@ body.lightbox-open { overflow: hidden; }
 .btn-primary:hover { background: var(--maroon-deep); }
 .hero .btn-primary { background: #fff; color: var(--maroon-deep); }
 .hero .btn-primary:hover { background: var(--ivory-2); }
-@media (min-width: 901px) {
-  .hero-content { background: rgba(30, 8, 8, .84); }
-}
 
 .social-section { text-align: center; }
 .social-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1rem; }
@@ -454,13 +454,10 @@ body.lightbox-open { overflow: hidden; }
 .skip-link:focus { transform: translateY(0); }
 #mainContent:focus { outline: none; }
 
-/* Skip off-screen layout while retaining semantic content and anchor access. */
-@supports (content-visibility: auto) {
-  main > section:not(#home) { content-visibility: auto; contain-intrinsic-size: auto 750px; }
-  main > section:target, main > section:focus-within { content-visibility: visible; }
-}
+/* Keep real section heights and stable anchor positions during smooth scrolling.
+   Fade whole sections in place. Nested cards can still slide into view. */
+main > section.reveal { transform: none; }
 @media print {
-  main > section { content-visibility: visible !important; contain-intrinsic-size: none !important; }
   .reveal { opacity: 1 !important; transform: none !important; }
 }
 
@@ -586,7 +583,7 @@ body.lightbox-open { overflow: hidden; }
 .hero-academy-logo { display:block; width:76px; height:auto; flex:0 0 76px; border-radius:50%; }
 .hero-academy .hero-kicker { margin:0; line-height:1.55; letter-spacing:2px; }
 .calendar-links h3 { margin-bottom:.8rem; }
-@media(max-width:900px) {
+@media (max-width: 1080px), (max-aspect-ratio: 11/10) {
   .hero-academy { justify-content:center; margin-inline:auto; max-width:420px; text-align:left; }
   .hero-academy-logo { width:64px; flex-basis:64px; }
 }
@@ -629,10 +626,6 @@ body.lightbox-open { overflow: hidden; }
 .blessings-section { max-width: 100%; background: var(--ivory-2); }
 .blessings-section > * { max-width: 1150px; margin-left: auto; margin-right: auto; }
 .section { padding: 4.25rem 1.5rem; }
-.hero { min-height: 100svh; }
-@media (max-width: 900px) {
-  .hero { min-height: 0; }
-}
 
 /* #9 Modern social pill buttons */
 .social-links a {

@@ -28,6 +28,7 @@ function applyLanguage(lang) {
 }
 
 let bengaliReady = false;
+let bengaliStylesReady = Promise.resolve();
 async function requestLanguage(lang) {
   const toggle = document.getElementById('langToggle');
   const status = document.getElementById('languageStatus');
@@ -46,6 +47,9 @@ async function requestLanguage(lang) {
       const fonts = document.createElement('link');
       fonts.rel = 'stylesheet';
       fonts.href = 'https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;500;600;700&family=Hind+Siliguri:wght@300;400;500;600&display=swap';
+      bengaliStylesReady = new Promise(resolve => {
+        fonts.onload = fonts.onerror = resolve;
+      });
       document.head.appendChild(fonts);
       bengaliReady = true;
     } catch (_) {
@@ -103,7 +107,28 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   });
 }
 applyLanguage(currentLang);
-if (preferredLang === 'bn') requestLanguage('bn');
+const languageReady = preferredLang === 'bn' ? requestLanguage('bn') : Promise.resolve();
+
+// A direct link can start scrolling before the saved language and fonts settle.
+// Align it once after layout, unless the visitor has already taken control.
+if (location.hash === '#event' || location.hash === '#gallery') {
+  const target = document.getElementById(location.hash.slice(1));
+  const guard = new AbortController();
+  const cancel = () => guard.abort();
+  for (const type of ['pointerdown', 'touchstart', 'wheel', 'keydown', 'hashchange']) {
+    window.addEventListener(type, cancel, { signal: guard.signal, passive: true });
+  }
+  window.addEventListener('load', async () => {
+    await languageReady;
+    await bengaliStylesReady;
+    await new Promise(resolve => requestAnimationFrame(resolve));
+    await document.fonts.ready;
+    if (!guard.signal.aborted && target?.matches(':target')) {
+      target.scrollIntoView({ block: 'start' });
+    }
+    cancel();
+  }, { once: true });
+}
 setInterval(renderCountdown, 1000);
 
 /* Lightbox: buttons, arrow keys and one-finger horizontal swipes. */

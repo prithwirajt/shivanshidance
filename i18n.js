@@ -612,6 +612,10 @@ Object.assign(I18N, {
 Object.assign(I18N, {
   rsvp_native: {en: 'RSVP & blessings', bn: 'উপস্থিতি ও আশীর্বাদ'},
   rsvp_native_note: {en: 'Reply on our website and leave an optional blessing for Sia.', bn: 'আমাদের ওয়েবসাইটে উপস্থিতি জানান এবং সিয়ার জন্য আশীর্বাদ লিখুন।'},
+  blessings_page_title: {en: 'Blessings for Shivanshi | Sia’s Arangetram', bn: 'শিবাংশীর জন্য আশীর্বাদ | সিয়ার অরঙ্গেত্রম'},
+  blessings_page_heading: {en: 'Blessings for Shivanshi', bn: 'শিবাংশীর জন্য আশীর্বাদ'},
+  blessings_loading: {en: 'Loading blessings…', bn: 'আশীর্বাদের বার্তাগুলি লোড হচ্ছে…'},
+  blessings_refresh_error: {en: 'Blessings could not be loaded. Please try refreshing.', bn: 'আশীর্বাদের বার্তাগুলি লোড হয়নি। আবার চেষ্টা করুন।'},
   blessings_rsvp_link: {en: 'Leave a blessing on the RSVP page', bn: 'RSVP পাতায় আশীর্বাদ লিখুন'}
 });
 
