@@ -13,7 +13,7 @@
 .rsvp-academy-logo { display:block; width:clamp(66px,11vw,108px); height:auto; border-radius:50%; }
 .rsvp-academy-copy { min-width:0; }
 .rsvp-academy .rsvp-presenter { color:var(--maroon,#6b1a1a); font-size:clamp(.78rem,1.6vw,1rem); text-transform:uppercase; letter-spacing:1.5px; line-height:1.4; margin:0 0 .3rem; font-weight:600; }
-.rsvp-page .rsvp-academy h1 { color:var(--maroon,#6b1a1a); font-family:var(--serif,Georgia,serif); font-size:clamp(2rem,5vw,3.5rem); line-height:1.05; margin:0; }
+.rsvp-page .rsvp-academy h1 { color:var(--maroon,#6b1a1a); font-family:var(--serif,Georgia,serif); font-size:clamp(1.65rem,3.6vw,2.5rem); line-height:1.05; margin:0; }
 .rsvp-recital-subtitle { font-family:var(--serif,Georgia,serif); color:var(--ink-soft,#67594c); font-size:clamp(1rem,2.4vw,1.35rem); margin:.3rem 0 0; }
 .rsvp-cover-photo { display:block; width:100%; height:auto; aspect-ratio:1902/827; object-fit:contain; background:#b19880; }
 .rsvp-form-area { max-width:42rem; margin:1.8rem auto 0; }
@@ -25,6 +25,6 @@
   .rsvp-page.rsvp-page--invitation { padding-inline:.85rem; }
   .rsvp-academy { gap:.7rem; padding:1rem .8rem; }
   .rsvp-academy .rsvp-presenter { letter-spacing:.9px; }
-  .rsvp-page .rsvp-academy h1 { font-size:clamp(1.65rem,7vw,2.15rem); }
+  .rsvp-page .rsvp-academy h1 { font-size:clamp(1.4rem,5.5vw,1.75rem); }
   .rsvp-form-area { padding-inline:.3rem; }
 }
