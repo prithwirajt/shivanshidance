@@ -60,7 +60,7 @@ const I18N = {
     "en": "Event Details"
   },
   "about_eyebrow": {
-    "en": "&#10086; Meet the Artist"
+    "en": "Meet the Artist"
   },
   "about_h2": {
     "en": "About Sia"
@@ -81,7 +81,7 @@ const I18N = {
     "en": "&ldquo;To dance is to pray with the whole body.&rdquo;"
   },
   "ar_eyebrow": {
-    "en": "&#10022; The Meaning"
+    "en": "The Meaning"
   },
   "ar_h2": {
     "en": "What is an Arangetram?"
@@ -132,7 +132,7 @@ const I18N = {
     "en": "<strong>Own composition: surprise</strong> — An original creation by Sia, kept as a surprise to be revealed on stage."
   },
   "guru_eyebrow": {
-    "en": "&#10086; Guru Vandana"
+    "en": "Guru Vandana"
   },
   "guru_h2": {
     "en": "The Guru"
@@ -159,7 +159,7 @@ const I18N = {
     "en": "Dr. Sanjukta Banerjee"
   },
   "event_eyebrow": {
-    "en": "&#10022; You&rsquo;re Invited"
+    "en": "You&rsquo;re Invited"
   },
   "event_h2": {
     "en": "Event Details"
