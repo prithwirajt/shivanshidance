@@ -134,7 +134,7 @@ body::before {
 /* ================= BENGALI TYPOGRAPHY =================
    When the site is in Bengali, swap to fonts that render
    the Bengali script beautifully. */
-body.lang-bn { font-family: "Hind Siliguri", "Mukta", sans-serif; }
+body.lang-bn, .lang-opt[lang="bn"] { font-family: "Noto Sans Bengali", "Hind Siliguri", "Mukta", sans-serif; }
 body.lang-bn h1,
 body.lang-bn h2,
 body.lang-bn h3,
@@ -179,11 +179,11 @@ body.lang-bn em { font-style: normal; font-weight: 600; }
 .hero-sub strong { color: var(--gold-soft); font-weight: 600; letter-spacing: 2px; }
 .hero-tag { margin-top: 1rem; font-size: 1.05rem; color: rgba(255,255,255,0.9); max-width: 460px; }
 
-.hero-meta { display: flex; align-items: center; gap: 1.2rem; margin: 2rem 0 1.8rem; flex-wrap: wrap; }
-.hero-meta-item { display: flex; flex-direction: column; }
+.hero-meta { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: start; gap: 1rem 0; margin: 2rem 0 1.8rem; }
+.hero-meta-item { display: flex; flex-direction: column; padding-inline: 1.2rem; border-left: 1px solid rgba(223, 192, 122, 0.5); } .hero-meta-item:first-child { padding-left: 0; border-left: 0; } .hero-meta-item:last-child { padding-right: 0; }
 .hm-label { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-soft); }
 .hm-value { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; color: #fff; }
-.hero-divider { width: 1px; height: 34px; background: rgba(223, 192, 122, 0.5); }
+.hero-divider { display: none; } @media (max-width: 768px) { .hero-meta { grid-template-columns: 1fr; } .hero-meta-item { padding-inline: 0; border-left: 0; } } .ornament-svg { display: inline-block; vertical-align: middle; fill: currentColor; } .footer-ornament .ornament-svg { width: 26px; height: 26px; } .scroll-cue svg { display: block; width: 28px; height: 28px; } .event-card a { color: #6B1A1A; text-decoration: none; text-underline-offset: 3px; } .event-card a:hover, .event-card a:focus-visible { text-decoration: underline; } .blessings-section > p:has(> a.btn) { display: inline-block; margin: 0 8px 12px; } .blessings-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
 
 .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
 
