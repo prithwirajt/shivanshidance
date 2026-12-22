@@ -24,7 +24,7 @@ function setupWhatsappButton(submitted, reference) {
   if (!phone) { btn.hidden = true; return; }
   const statusLabels = { yes: 'Attending', no: 'Unable to attend', blessing: 'Sending blessings' };
   const lines = [
-    "Namaste! I have completed my RSVP for Sia's Arangetram.",
+    "Thank you! I have completed my RSVP for Sia's Arangetram.",
     '',
     `Name: ${String(submitted?.name || '').trim()}`
   ];
