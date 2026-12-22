@@ -579,3 +579,18 @@ body.lightbox-open { overflow: hidden; }
   .academy-link-block img { width:88px; flex-basis:88px; }
   .evening-programme { padding:1.5rem 1.1rem; }
 }
+
+
+/* Academy mark beside the landing-page presenter credit. */
+.hero-academy { display:flex; align-items:center; gap:.85rem; margin-bottom:1rem; }
+.hero-academy-logo { display:block; width:76px; height:auto; flex:0 0 76px; border-radius:50%; }
+.hero-academy .hero-kicker { margin:0; line-height:1.55; letter-spacing:2px; }
+.calendar-links h3 { margin-bottom:.8rem; }
+@media(max-width:900px) {
+  .hero-academy { justify-content:center; margin-inline:auto; max-width:420px; text-align:left; }
+  .hero-academy-logo { width:64px; flex-basis:64px; }
+}
+@media(max-width:520px) {
+  .hero-academy { gap:.65rem; }
+  .hero-academy .hero-kicker { font-size:.78rem; letter-spacing:1.3px; }
+}

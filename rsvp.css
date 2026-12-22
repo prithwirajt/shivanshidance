@@ -4,3 +4,27 @@
 
 
 .rsvp-page #entryFields{border:0;margin:0;padding:0;min-width:0}.rsvp-page .trap,.rsvp-page .sr-only{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}.rsvp-page button:disabled{opacity:.6;cursor:wait}.rsvp-page #success{padding:1.5rem;background:#f4ead7;border-radius:.75rem;margin-top:1.5rem}.rsvp-page #rsvpStatus{white-space:pre-line}.rsvp-notice p{margin:0}.rsvp-page legend{font-weight:600}.rsvp-page select{padding-right:2rem}.rsvp-page .return-home{margin-top:1rem}
+
+
+/* Invitation header: retain a focused, readable width for the actual form. */
+.rsvp-page.rsvp-page--invitation { max-width:62rem; padding-top:.5rem; }
+.rsvp-invitation { overflow:hidden; border:1px solid var(--gold-light,#c6a15a); border-radius:14px; background:var(--ivory-2,#f8f0e3); box-shadow:var(--shadow,0 8px 28px #4a0f0f12); }
+.rsvp-academy { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:1.2rem; padding:1.5rem clamp(1.1rem,4vw,2.5rem); }
+.rsvp-academy-logo { display:block; width:clamp(66px,11vw,108px); height:auto; border-radius:50%; }
+.rsvp-academy-copy { min-width:0; }
+.rsvp-academy .rsvp-presenter { color:var(--maroon,#6b1a1a); font-size:clamp(.78rem,1.6vw,1rem); text-transform:uppercase; letter-spacing:1.5px; line-height:1.4; margin:0 0 .3rem; font-weight:600; }
+.rsvp-page .rsvp-academy h1 { color:var(--maroon,#6b1a1a); font-family:var(--serif,Georgia,serif); font-size:clamp(2rem,5vw,3.5rem); line-height:1.05; margin:0; }
+.rsvp-recital-subtitle { font-family:var(--serif,Georgia,serif); color:var(--ink-soft,#67594c); font-size:clamp(1rem,2.4vw,1.35rem); margin:.3rem 0 0; }
+.rsvp-cover-photo { display:block; width:100%; height:auto; aspect-ratio:1902/827; object-fit:contain; background:#b19880; }
+.rsvp-form-area { max-width:42rem; margin:1.8rem auto 0; }
+.rsvp-reply-intro { text-align:center; margin:0 0 1.5rem; }
+.rsvp-reply-intro h2 { font-size:clamp(1.45rem,3.2vw,1.9rem); color:var(--maroon,#6b1a1a); margin:0 0 .6rem; }
+.rsvp-reply-intro p { font-size:1rem; line-height:1.65; margin:.5rem 0; }
+.rsvp-reply-intro .rsvp-event-line { color:var(--ink-soft,#67594c); margin:.9rem 0 0; }
+@media(max-width:520px) {
+  .rsvp-page.rsvp-page--invitation { padding-inline:.85rem; }
+  .rsvp-academy { gap:.7rem; padding:1rem .8rem; }
+  .rsvp-academy .rsvp-presenter { letter-spacing:.9px; }
+  .rsvp-page .rsvp-academy h1 { font-size:clamp(1.65rem,7vw,2.15rem); }
+  .rsvp-form-area { padding-inline:.3rem; }
+}

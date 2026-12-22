@@ -5,17 +5,17 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:arangetram-20270424@shivanshi.ca
-DTSTAMP:20260910T150000Z
-SEQUENCE:4
+DTSTAMP:20261222T001500Z
+SEQUENCE:5
 DTSTART:20270424T200000Z
 DTEND:20270424T233000Z
 SUMMARY:Sia's Arangetram - arrival and recital
 LOCATION:Lester B. Pearson Memorial Theatre\, 150 Central Park Drive\,
  Brampton\, ON L6T 1B4
-DESCRIPTION:Arrival 4PM Eastern. Recital 4:30-7:30PM including intermission.
- \nMeet and greet 7:30-8PM (outside this calendar block).
- \nDinner from 8PM (outside this calendar block).
- \nLatest details: https://shivanshi.ca/
+DESCRIPTION:Arrival and seating 4:00-4:30 PM Eastern. First half 4:30-6:
+ 00 PM.\nIntermission and snacks 6:00-6:30 PM. Second half 6:30-7:30 PM.\
+ nMeet and greet 7:30-8:00 PM followed by dinner in the lobby.\nLatest de
+ tails: https://shivanshi.ca/
 URL:https://shivanshi.ca/
 STATUS:CONFIRMED
 TRANSP:OPAQUE

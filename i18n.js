@@ -641,9 +641,7 @@ Object.assign(I18N, {
   "sched_time_4": { "en": "6:30–7:30 PM" },
   "sched_4": { "en": "Arangetram · Second half" },
   "sched_time_5": { "en": "7:30–8:00 PM" },
-  "sched_5": { "en": "Meet &amp; greet" },
-  "sched_time_6": { "en": "8:00 PM onwards" },
-  "sched_6": { "en": "Dinner in the lobby" },
+  "sched_5": { "en": "Meet &amp; greet, followed by dinner in the lobby" },
   "calendar_note": {
     "en": "Arrival and seating from 4:00 PM. Performance 4:30–7:30 PM with a 6:00–6:30 PM intermission; meet &amp; greet follows, with dinner from 8:00 PM."
   },
