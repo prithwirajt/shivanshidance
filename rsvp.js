@@ -44,21 +44,25 @@ function setupWhatsappButton(submitted, reference) {
   );
   btn.href = `https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`;
   btn.hidden = false;
-  if (!btn.dataset.bound) {
-    btn.dataset.bound = '1';
-    btn.addEventListener('click', () => {
-      setTimeout(() => { window.location.href = 'index.html'; }, 300);
-    });
-  }
 }
+if (new URLSearchParams(location.search).get('reply') === 'blessing') form.elements.attendance.value = 'blessing';
 function party() {
-  const yes = byId('attendance').value === 'yes';
+  const yes = form.elements.attendance.value === 'yes';
   byId('party').hidden = !yes; byId('party').disabled = !yes;
   const a = Number(byId('adults').value), c = Number(byId('children').value);
   const valid = Number.isInteger(a) && Number.isInteger(c) && a >= 0 && c >= 0 && a+c >= 1 && a+c <= 100;
   byId('adults').setCustomValidity(yes && !valid ? 'Enter 1–100 total guests including yourself.' : '');
   byId('total').textContent = yes && valid ? a+c : 0;
-  byId('blessing').required = byId('attendance').value === 'blessing';
+  const required = form.elements.attendance.value === 'blessing';
+  const message = byId('blessing');
+  message.required = required;
+  byId('blessingHint').textContent = required ? '(required)' : '(optional)';
+  const empty = !message.value.trim();
+  byId('consentRow').hidden = empty;
+  if (empty) byId('publishConsent').checked = false;
+  const n = Array.from(message.value).length;
+  byId('blessingCounter').textContent = n + ' / 200';
+  message.setCustomValidity(required && empty ? 'Please write a blessing for Sia.' : n > 200 ? 'Maximum 200 characters.' : '');
 }
 async function connect() {
   byId('retryConnection').hidden = true;
@@ -79,11 +83,7 @@ async function connect() {
   }
 }
 ['attendance','adults','children'].forEach(id => byId(id).addEventListener('input',party));
-byId('blessing').addEventListener('input', () => {
-  const n = Array.from(byId('blessing').value).length;
-  byId('blessingCounter').textContent = n + ' / 200';
-  byId('blessing').setCustomValidity(n > 200 ? 'Maximum 200 characters.' : '');
-});
+byId('blessing').addEventListener('input', party);
 byId('retryConnection').addEventListener('click',connect);
 form.addEventListener('submit', async event => {
   event.preventDefault();
@@ -110,6 +110,15 @@ form.addEventListener('submit', async event => {
       saved = true; form.hidden = true; byId('success').hidden = false;
       byId('receipt').textContent = 'Reference: ' + result.reference;
       byId('emailResult').textContent = result.emailStatus === 'sent' ? 'Your confirmation email has been sent. Please check your inbox and spam folder.' : 'Your reply is saved. Your confirmation email is pending; please do not submit another reply.';
+      const attending = pending.attendance === 'yes';
+      byId('replySummary').textContent = attending
+        ? 'Attending · Total guests: ' + (Number(pending.adults) + Number(pending.children)) + ' (Adults: ' + pending.adults + ', Children: ' + pending.children + ')'
+        : pending.attendance === 'no' ? 'Unable to attend' : 'Blessing only';
+      byId('visitLinks').hidden = !attending;
+      if (pending.blessing.trim()) {
+        byId('privacyResult').hidden = false;
+        byId('privacyResult').textContent = pending.publishConsent ? 'Your blessing is awaiting family review before publication.' : 'Your blessing will stay private.';
+      }
       setupWhatsappButton(pending, result.reference);
       byId('success').focus(); return;
     }
