@@ -69,7 +69,7 @@ const I18N = {
     "en": "Shivanshi &ldquo;Sia&rdquo; Thakur"
   },
   "about_p1": {
-    "en": "Shivanshi &mdash; lovingly known as <strong>Sia</strong> &mdash; is a devoted student of the classical Indian dance form <strong>Bharatanatyam</strong>."
+    "en": "Shivanshi, lovingly known as <strong>Sia</strong>, is a devoted student of the classical Indian dance form <strong>Bharatanatyam</strong>."
   },
   "about_p2": {
     "en": "For years, Sia has dedicated herself to the grammar of this ancient art: the precise footwork (<em>adavus</em>), the eloquent hand gestures (<em>mudras</em>), the storytelling of the eyes and face (<em>abhinaya</em>), and the rhythmic soul of the music. What began as a childhood curiosity has blossomed into a lifelong passion."
