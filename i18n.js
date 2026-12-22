@@ -646,7 +646,7 @@ Object.assign(I18N, {
     "en": "Arrival and seating from 4:00 PM. Performance 4:30–7:30 PM with a 6:00–6:30 PM intermission; meet &amp; greet follows, with dinner from 8:00 PM."
   },
   "social_pending": {
-    "en": "Follow Sia’s Arangetram on Facebook and Instagram for updates."
+    "en": "Follow Sia’s Arangetram on YouTube, Facebook and Instagram for updates."
   },
   "musicians_title": { "en": "The Accompanying Artists" },
   "musicians_intro": {
