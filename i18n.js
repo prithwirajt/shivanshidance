@@ -627,13 +627,13 @@ Object.assign(I18N, {
   },
   "event_music_h": { "en": "Musicians" },
   "event_music_p": {
-    "en": "<a href=\"musicians.html\">Meet the accompanying artists</a><br />Vocal · Mridangam · Flute · Nattuvangam"
+    "en": "<a href=\"musicians.html\">Click here to meet the accompanying artists</a><br />Vocal · Mridangam · Flute · Nattuvangam"
   },
   "event_guest_h": { "en": "Chief Guest" },
   "event_guest_p": { "en": "<strong>To Be Announced</strong>" },
   "event_emcee_h": { "en": "Emcee" },
   "event_emcee_p": {
-    "en": "<a href=\"emcee.html\">Meet the emcee</a><br />Indrani Ghosh"
+    "en": "<a href=\"emcee.html\">Click here to meet the emcee</a><br />Indrani Ghosh"
   },
   "sched_h": { "en": "Evening Programme" },
   "sched_time_1": { "en": "4:00–4:30 PM" },
