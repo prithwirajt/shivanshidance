@@ -356,7 +356,7 @@ code { background: rgba(128,25,66,0.08); padding: 1px 6px; border-radius: 4px; f
   background: #fff; border-radius: var(--radius); padding: 1.8rem 1.4rem; text-align: center;
   box-shadow: var(--shadow); transition: transform 0.25s; border: 1px solid rgba(199,154,59,0.25);
 }
-.event-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+.event-card--link { position: relative; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; } .event-card--link a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); } .event-card--link:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 14px 32px rgba(53, 14, 36, 0.22); } .event-card--link:active { transform: translateY(1px) scale(0.99); box-shadow: 0 6px 14px rgba(53, 14, 36, 0.14); } .event-card--link:focus-visible, .event-card--link a:focus-visible::after { outline: 2px solid var(--maroon); outline-offset: 3px; } .event-card--link a:focus-visible { outline: none; }
 .event-icon { font-size: 2rem; margin-bottom: 0.6rem; }
 .event-card h3 { color: var(--gold); font-size: 1rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.5rem; }
 .event-card p { color: var(--ink); }
