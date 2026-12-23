@@ -21,7 +21,7 @@ Use visitor-facing “Coming soon” cards for future media. Do not show develop
 
 ## Images
 
-- `images/hero-sia.webp`: current hero, converted from the approved PNG with the full frame preserved.
+- `images/sia-guru-blessing.jpg`: original portrait. Use CSS to frame both people, the blessing gesture and ankle bells on every screen.
 - `images/sia-portrait.jpeg`: supplied Sia_1.jpeg, unchanged.
 - `images/sia-dance-2.jpeg` through `sia-dance-4.jpeg`: supplied portraits, unchanged.
 - `images/guru-sanjukta-20260908.webp`: the supplied Guru photograph, with its full frame preserved.

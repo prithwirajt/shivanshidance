@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 44" fill="none" stroke="#a67731" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9">
+  <path d="M32 35Q16 22 32 3Q48 22 32 35Z"/>
+  <g id="petals">
+    <path d="M24 17Q20 12 11 10Q12 30 32 35Q13 39 2 21Q8 20 14 23M32 35Q23 43 12 37"/>
+    <circle cx="7" cy="14" r="1.5" fill="#a67731" stroke="none"/>
+  </g>
+  <use href="#petals" transform="translate(64 0) scale(-1 1)"/>
+  <path d="M32 16Q26 23 32 30Q38 23 32 16Z" fill="#a67731" stroke="none"/>
+</svg>
