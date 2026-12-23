@@ -254,7 +254,7 @@ body.lang-bn .hero-title .hero-intro { font-size: .62em; }
 @media (max-width: 900px), (max-aspect-ratio: 1/1) {
   .hero { display: block; min-height: 0; --space: 1.35rem; }
   .hero-portrait { width: 100%; aspect-ratio: 1/1.1; }
-  .hero-portrait img { -webkit-mask-image: linear-gradient(to bottom, #000 42%, rgba(0, 0, 0, 0.85) 56%, rgba(0, 0, 0, 0.5) 72%, rgba(0, 0, 0, 0.18) 87%, transparent 100%); mask-image: linear-gradient(to bottom, #000 42%, rgba(0, 0, 0, 0.85) 56%, rgba(0, 0, 0, 0.5) 72%, rgba(0, 0, 0, 0.18) 87%, transparent 100%); } .hero-portrait::after { content: none; background: none; border: none; outline: none; }
+  .hero-portrait img { object-position: 50% 95%; -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 86%, rgba(0, 0, 0, 0.7) 92%, rgba(0, 0, 0, 0.25) 97%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 86%, rgba(0, 0, 0, 0.7) 92%, rgba(0, 0, 0, 0.25) 97%, transparent 100%); } .hero-portrait::after { content: none; background: none; border: none; outline: none; }
   .hero-content { position: relative; padding: 1.6rem 4% 3.6rem; margin-inline: auto; }
   .hero::before, .hero::after { width: 60vw; top: auto; bottom: -30vw; right: -30vw; }
   .hero::before { left: -30vw; }
