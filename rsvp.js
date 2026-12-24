@@ -44,11 +44,16 @@ function setupWhatsappButton(submitted, reference) {
   );
   btn.href = `https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`;
   btn.hidden = false;
-  // Let the link open its WhatsApp draft before navigating this tab.
-  btn.addEventListener('click', () => {
-    setTimeout(() => window.location.assign('/'), 0);
-  });
 }
+
+// Let the browser launch the chosen link or download before replacing the receipt.
+function returnHomeAfterLink(event) {
+  if (!saved || event.defaultPrevented || !event.target.closest('a[href]')) return;
+  if (event.type === 'auxclick' && event.button !== 1) return;
+  setTimeout(() => window.location.replace('/'), 0);
+}
+byId('success').addEventListener('click', returnHomeAfterLink);
+byId('success').addEventListener('auxclick', returnHomeAfterLink);
 if (new URLSearchParams(location.search).get('reply') === 'blessing') form.elements.attendance.value = 'blessing';
 function party() {
   const yes = form.elements.attendance.value === 'yes';
