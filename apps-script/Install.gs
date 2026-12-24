@@ -1132,9 +1132,13 @@ function publishBlessings_(state) {
   const blessings = state.records.filter(r => r.publishConsent && r.blessingStatus === 'approved' && r.blessing)
     .map(r => ({name: r.name, message: r.blessing}));
   const existing = github_(RSVP.publicFile);
-  const body = {message: 'Publish family-approved blessings', branch: RSVP.branch, content: Utilities.base64Encode(JSON.stringify({blessings: blessings}, null, 2) + '\n')};
+  const body = {message: 'Publish family-approved blessings', branch: RSVP.branch, content: Utilities.base64Encode(JSON.stringify({blessings: blessings}, null, 2) + '\n', Utilities.Charset.UTF_8)};
   if (existing) body.sha = existing.sha;
   github_(RSVP.publicFile, 'put', body);
+}
+function republishApprovedBlessings_() {
+  owner_();
+  locked_(() => publishBlessings_(read_()));
 }
 function reviewBlessings_() {
   owner_();
