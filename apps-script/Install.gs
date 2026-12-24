@@ -1048,7 +1048,7 @@ function organizerBody_(r) {
     r.blessing ? (r.publishConsent ? 'Permission to publish: yes. Family review required.' : 'Private blessing — do not publish.') : ''].join('\n');
 }
 function notifyOrganizers_(state,r) {
-  if (r.organizerEmailStatus !== 'pending' || MailApp.getRemainingDailyQuota() < 4) return;
+  if (r.organizerEmailStatus !== 'pending' || MailApp.getRemainingDailyQuota() < 2) return;
   let body = organizerBody_(r);
   if (r.blessing && r.publishConsent === true && r.blessingStatus === 'pending') {
     const link='https://shivanshi.ca/blessing-review.html#'+reviewToken_(r);
@@ -1057,7 +1057,7 @@ function notifyOrganizers_(state,r) {
   }
   r.organizerEmailStatus = 'sending'; write_(state);
   try {
-    MailApp.sendEmail({to:'prithwirajt@yahoo.com,nmims.monalisa@gmail.com,siamonaprt@gmail.com',
+    MailApp.sendEmail({to:'prithwirajt@yahoo.com',
       name:'Sia’s Arangetram',subject:'New RSVP for Sia’s Arangetram',body:body});
     r.organizerEmailStatus = 'sent';
   } catch (_) { r.organizerEmailStatus = 'uncertain'; }
