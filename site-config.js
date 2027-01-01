@@ -6,6 +6,6 @@ const SITE_CONFIG = Object.freeze({
   // Public Cloudflare Web Analytics site token, not an API secret. Blank disables analytics.
   analyticsToken: '',
   whatsappNumber: '16475758084',
-  social: { youtube: 'https://youtube.com/@slaysia-8', facebook: 'https://www.facebook.com/SiasArangetram/following', instagram: 'https://www.instagram.com/SiasArangetram/' }
+  social: { youtube: 'https://youtube.com/@slaysia-8', facebook: 'https://www.facebook.com/SiasArangetram/following', instagram: 'https://www.instagram.com/slaysia8/' }
 });
 
